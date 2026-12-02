@@ -4,13 +4,13 @@ using System.Text;
 
 namespace Engine.Models
 {
-    class Player
+    public class Player
     {
-        string name { get; set; }
-        string charClass { get; set; }
-        int health { get; set; }
-        int experience { get; set; }
-        int level { get; set; }
-        int gold { get; set; }
+        public string name { get; set; }
+        public string charClass { get; set; }
+        public int health { get; set; }
+        public int experience { get; set; }
+        public int level { get; set; }
+        public int gold { get; set; }
     }
 }

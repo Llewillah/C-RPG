@@ -19,8 +19,38 @@
         </Grid.ColumnDefinitions>
 
 
-        <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Content="Test" Background="LightGray"></Label>
-        <Label Grid.Row="1" Grid.Column="0" Content="Test" Background="Aquamarine"></Label>
+        <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Content="Menu" Background="LightGray"></Label>
+        
+        <Grid Grid.Row="1" Grid.Column="0" Background="Aquamarine">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+
+            <Label Grid.Row="0" Grid.Column="0" Content="Name:"/>
+            <Label Grid.Row="0" Grid.Column="1" Content="{Binding currentPlayer.name}"/>
+            <Label Grid.Row="1" Grid.Column="0" Content="Class:"/>
+            <Label Grid.Row="1" Grid.Column="1" Content="{Binding currentPlayer.charClass}"/>
+            <Label Grid.Row="2" Grid.Column="0" Content="Health:"/>
+            <Label Grid.Row="2" Grid.Column="1" Content="{Binding currentPlayer.health}"/>
+            <Label Grid.Row="3" Grid.Column="0" Content="Gold:"/>
+            <Label Grid.Row="3" Grid.Column="1" Content="{Binding currentPlayer.gold}"/>
+            <Label Grid.Row="4" Grid.Column="0" Content="Level:"/>
+            <Label Grid.Row="4" Grid.Column="1" Content="{Binding currentPlayer.level}"/>
+            <Label Grid.Row="5" Grid.Column="0" Content="Experience:"/>
+            <Label Grid.Row="5" Grid.Column="1" Content="{Binding currentPlayer.experience}"/>
+        </Grid>
+        
         <Label Grid.Row="1" Grid.Column="1" Content="Test" Background="Lavender"></Label>
         <Label Grid.Row="2" Grid.Column="0" Content="Test" Background="Tomato"></Label>
         <Label Grid.Row="2" Grid.Column="1" Content="Test" Background="Beige"></Label>
