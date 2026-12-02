@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="Engine/Engine.csproj" Id="cabbbf85-9acd-426b-a264-c4c889557243" />
   <Project Path="WPFUI/WPFUI.csproj" />
 </Solution>
