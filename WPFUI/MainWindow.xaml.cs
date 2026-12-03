@@ -27,9 +27,24 @@ namespace WPFUI
             DataContext = _gameSession;
         }
 
-        private void ButtonBase_OnClick(object sender, RoutedEventArgs e)
+        private void OnClick_North(object sender, RoutedEventArgs e)
         {
-            _gameSession.currentPlayer.experience += 10;
+            _gameSession.MoveNorth();
+        }
+
+        private void OnClick_West(object sender, RoutedEventArgs e)
+        {
+            _gameSession.MoveWest();
+        }
+
+        private void OnClick_East(object sender, RoutedEventArgs e)
+        {
+            _gameSession.MoveEast();
+        }
+
+        private void OnClick_South(object sender, RoutedEventArgs e)
+        {
+            _gameSession.MoveSouth();
         }
     }
 }
