@@ -26,5 +26,10 @@ namespace WPFUI
 
             DataContext = _gameSession;
         }
+
+        private void ButtonBase_OnClick(object sender, RoutedEventArgs e)
+        {
+            _gameSession.currentPlayer.experience += 10;
+        }
     }
 }
