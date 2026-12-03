@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Engine.Models
 {
-    public class Player : INotifyPropertyChanged
+    public class Player : BaseNotification
     {
         private string _name;
         private string _charClass;
@@ -17,39 +17,32 @@ namespace Engine.Models
         public string name 
         { 
             get { return _name; } 
-            set { _name = value; OnPropertyChanged("name"); } 
+            set { _name = value; OnPropertyChanged(nameof(name)); } 
         }
         public string charClass 
         { 
             get { return _charClass; } 
-            set { _charClass = value; OnPropertyChanged("charClass"); } 
+            set { _charClass = value; OnPropertyChanged(nameof(charClass)); } 
         }
         public int health 
         { 
             get { return _health; } 
-            set { _health = value; OnPropertyChanged("health"); } 
+            set { _health = value; OnPropertyChanged(nameof(health)); } 
         }
         public int experience 
         { 
             get { return _experience; } 
-            set { _experience = value; OnPropertyChanged("experience"); } 
+            set { _experience = value; OnPropertyChanged(nameof(experience)); } 
         }
         public int level 
         { 
             get { return _level; } 
-            set { _level = value; OnPropertyChanged("level"); } 
+            set { _level = value; OnPropertyChanged(nameof(level)); } 
         }
         public int gold 
         { 
             get { return _gold; } 
-            set { _gold = value; OnPropertyChanged("gold"); } 
-        }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        protected virtual void OnPropertyChanged(string propertyName)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            set { _gold = value; OnPropertyChanged(nameof(gold)); } 
         }
     }
 }

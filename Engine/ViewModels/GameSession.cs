@@ -7,7 +7,7 @@ using System.ComponentModel;
 
 namespace Engine.ViewModels
 {
-    public class GameSession : INotifyPropertyChanged
+    public class GameSession : BaseNotification
     {
         private Location _currentLocation;
         public World currentWorld { get; set; }
@@ -18,11 +18,11 @@ namespace Engine.ViewModels
             set
             {
                 _currentLocation = value;
-                OnPropertyChanged("currentLocation");
-                OnPropertyChanged("hasLocationToNorth");
-                OnPropertyChanged("hasLocationToSouth");
-                OnPropertyChanged("hasLocationToEast");
-                OnPropertyChanged("hasLocationToWest");
+                OnPropertyChanged(nameof(currentLocation));
+                OnPropertyChanged(nameof(hasLocationToNorth));
+                OnPropertyChanged(nameof(hasLocationToSouth));
+                OnPropertyChanged(nameof(hasLocationToEast));
+                OnPropertyChanged(nameof(hasLocationToWest));
             }
         }
 
@@ -95,13 +95,6 @@ namespace Engine.ViewModels
             {
                 currentLocation = newLocation;
             }
-        }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        protected virtual void OnPropertyChanged(string propertyName)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }
