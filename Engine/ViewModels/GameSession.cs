@@ -10,6 +10,7 @@ namespace Engine.ViewModels
     public class GameSession : BaseNotification
     {
         private Location _currentLocation;
+        private Monster _currentMonster;
         public World currentWorld { get; set; }
         public Player currentPlayer { get; set; }
         public Location currentLocation
@@ -25,9 +26,21 @@ namespace Engine.ViewModels
                 OnPropertyChanged(nameof(hasLocationToWest));
 
                 GivePlayerQuest();
+                GetMonsterAtLocation();
             }
         }
 
+        public Monster currentMonster 
+        { 
+            get { return _currentMonster; } 
+            set 
+            { 
+                _currentMonster = value; 
+
+                OnPropertyChanged(nameof(currentMonster));
+                OnPropertyChanged(nameof(hasMonster));
+            } 
+        }
         public bool hasLocationToNorth
         {
             get { return currentWorld.LocationAt(currentLocation.xPos, currentLocation.yPos + 1) != null; }
@@ -48,6 +61,8 @@ namespace Engine.ViewModels
             get { return currentWorld.LocationAt(currentLocation.xPos - 1, currentLocation.yPos) != null; }
         }
 
+        public bool hasMonster => currentMonster != null;
+        
         public GameSession()
         {
             currentPlayer = new Player {
@@ -104,6 +119,11 @@ namespace Engine.ViewModels
                     currentPlayer.quests.Add(new QuestStatus(quest));
                 }
             }
+        }
+
+        private void GetMonsterAtLocation() 
+        {
+            currentMonster = currentLocation.GetMonster();
         }
     }
 }

@@ -18,6 +18,10 @@ namespace Engine.Factories
 
             _basicItems.Add(new GameItem(901, "Snake Fang", 1));
             _basicItems.Add(new GameItem(902, "Snake Skin", 2));
+            _basicItems.Add(new GameItem(903, "Rat Tail", 1));
+            _basicItems.Add(new GameItem(904, "Rat Fur", 2));
+            _basicItems.Add(new GameItem(905, "Spider Fang", 1));
+            _basicItems.Add(new GameItem(906, "Spider Silk", 2));
         }
 
         public static GameItem CreateGameItem(int itemTypeId)

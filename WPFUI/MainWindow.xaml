@@ -4,6 +4,8 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WPFUI"
+        xmlns:viewModels="clr-namespace:Engine.ViewModels;assembly=Engine"
+        d:DataContext="{d:DesignInstance viewModels:GameSession}"
         mc:Ignorable="d"
         FontSize="11pt"
         Title="Game" Height="768" Width="1024">
@@ -70,7 +72,8 @@
                 <ColumnDefinition Width="3*"/>
                 <ColumnDefinition Width="2*"/>
             </Grid.ColumnDefinitions>
-
+           
+            <!-- Location -->
             <Border Grid.Row="0" Grid.Column="1" BorderBrush="Gainsboro" BorderThickness="1">
                 <Grid Margin="3">
                     <Grid.RowDefinitions>
@@ -83,6 +86,26 @@
                     <Image Grid.Row="1" HorizontalAlignment="Center" Height="125" Width="125" Source="{Binding currentLocation.imageName}"/>
 
                     <TextBlock Grid.Row="2" HorizontalAlignment="Center" Text="{Binding currentLocation.description}" TextWrapping="Wrap"/>
+
+                </Grid>
+            </Border>
+
+            <!-- Monster Info -->
+            <Border Grid.Row="1" Grid.Column="1" BorderBrush="Gainsboro" BorderThickness="1">
+                <Grid Margin="3">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" HorizontalAlignment="Center" Text="{Binding currentMonster.name}"/>
+                    <Image Grid.Row="1" HorizontalAlignment="Center" Height="125" Width="125" Source="{Binding currentMonster.imageName}"/>
+
+                    <StackPanel Grid.Row="2" Visibility="{Binding hasMonster, Converter={StaticResource BooleanToVisibility}}" HorizontalAlignment="Center" Orientation="Horizontal">
+                        <TextBlock>Current HP:</TextBlock>
+                        <TextBlock Text="{Binding currentMonster.currentHitPoints}"/>
+                    </StackPanel>
 
                 </Grid>
             </Border>
