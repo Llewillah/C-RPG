@@ -11,7 +11,7 @@
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BooleanToVisibility"/>
     </Window.Resources>
-    
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -26,7 +26,8 @@
 
 
         <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Content="Menu" Background="LightGray"></Label>
-        
+
+        <!-- Player Stats -->
         <Grid Grid.Row="1" Grid.Column="0" Background="Aquamarine">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -57,7 +58,8 @@
             <Label Grid.Row="5" Grid.Column="0" Content="Experience:"/>
             <Label Grid.Row="5" Grid.Column="1" Content="{Binding currentPlayer.experience}"/>
         </Grid>
-        
+
+        <!-- World View -->
         <Grid Grid.Row="1" Grid.Column="1" Background="Lavender">
             <Grid.RowDefinitions>
                 <RowDefinition Height="*"/>
@@ -79,18 +81,36 @@
 
                     <TextBlock Grid.Row="0" HorizontalAlignment="Center" Text="{Binding currentLocation.name}"/>
                     <Image Grid.Row="1" HorizontalAlignment="Center" Height="125" Width="125" Source="{Binding currentLocation.imageName}"/>
-                    
+
                     <TextBlock Grid.Row="2" HorizontalAlignment="Center" Text="{Binding currentLocation.description}"/>
 
                 </Grid>
             </Border>
         </Grid>
-        
-        
-        <Label Grid.Row="2" Grid.Column="0" Content="Test" Background="Tomato"></Label>
 
-        <Grid Grid.Row="2" Grid.Column="1" Background="Beige">
+        <!-- Inventory -->
+        <Grid Grid.Row="2" Grid.Column="0" Background="Tomato">
+
+            <TabControl>
+                <TabItem Header="Inventory">
+                    <DataGrid ItemsSource="{Binding currentPlayer.Inventory}" AutoGenerateColumns="False" HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Name" Binding="{Binding itemName}" Width="*" />
+                            <DataGridTextColumn Header="Price" Binding="{Binding price}" Width="Auto" />
+                        </DataGrid.Columns>
+                    </DataGrid>    
+                </TabItem>
+                
+                
+                
+                <TabItem Header="Quests"></TabItem>
+            </TabControl>
             
+        </Grid>
+
+        <!-- Movement -->
+        <Grid Grid.Row="2" Grid.Column="1" Background="Beige">
+
             <Grid.RowDefinitions>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
@@ -99,14 +119,14 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="255"/>
             </Grid.ColumnDefinitions>
-            
+
             <Grid Grid.Row="0" Grid.Column="1">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
-                
+
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
@@ -123,8 +143,8 @@
                         Visibility="{Binding hasLocationToSouth, Converter={StaticResource BooleanToVisibility}}"/>
 
             </Grid>
-            
+
         </Grid>
-        
+
     </Grid>
 </Window>
