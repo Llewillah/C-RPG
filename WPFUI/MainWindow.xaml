@@ -82,7 +82,7 @@
                     <TextBlock Grid.Row="0" HorizontalAlignment="Center" Text="{Binding currentLocation.name}"/>
                     <Image Grid.Row="1" HorizontalAlignment="Center" Height="125" Width="125" Source="{Binding currentLocation.imageName}"/>
 
-                    <TextBlock Grid.Row="2" HorizontalAlignment="Center" Text="{Binding currentLocation.description}"/>
+                    <TextBlock Grid.Row="2" HorizontalAlignment="Center" Text="{Binding currentLocation.description}" TextWrapping="Wrap"/>
 
                 </Grid>
             </Border>
@@ -93,17 +93,25 @@
 
             <TabControl>
                 <TabItem Header="Inventory">
-                    <DataGrid ItemsSource="{Binding currentPlayer.Inventory}" AutoGenerateColumns="False" HeadersVisibility="Column">
+                    <DataGrid ItemsSource="{Binding currentPlayer.inventory}" AutoGenerateColumns="False" HeadersVisibility="Column">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Name" Binding="{Binding itemName}" Width="*" />
                             <DataGridTextColumn Header="Price" Binding="{Binding price}" Width="Auto" />
                         </DataGrid.Columns>
                     </DataGrid>    
                 </TabItem>
-                
-                
-                
-                <TabItem Header="Quests"></TabItem>
+
+
+
+                <TabItem Header="Quests">
+                    <DataGrid ItemsSource="{Binding currentPlayer.quests}" AutoGenerateColumns="False" HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Name" Binding="{Binding quest.name}" Width="*" />
+                            <DataGridTextColumn Header="Completed" Binding="{Binding isCompleted}" Width="Auto" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
+
             </TabControl>
             
         </Grid>

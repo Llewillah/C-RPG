@@ -46,11 +46,14 @@ namespace Engine.Models
             set { _gold = value; OnPropertyChanged(nameof(gold)); } 
         }
 
-        public ObservableCollection<GameItem> Inventory { get; set; }
+        public ObservableCollection<GameItem> inventory { get; set; }
+
+        public ObservableCollection<QuestStatus> quests { get; set; } = new ObservableCollection<QuestStatus>();
 
         public Player()
         {
-            Inventory = new ObservableCollection<GameItem>();
+            inventory = new ObservableCollection<GameItem>();
+            quests = new ObservableCollection<QuestStatus>();
         }
     }
 }

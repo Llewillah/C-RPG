@@ -11,5 +11,6 @@ namespace Engine.Models
         public string name { get; set; }
         public string description { get; set; }
         public string imageName { get; set; }
+        public List<Quest> quests { get; set; } = new List<Quest>();
     }
 }

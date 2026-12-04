@@ -13,8 +13,11 @@ namespace Engine.Factories
         {
             _basicItems = new List<GameItem>();
 
-            _basicItems.Add(new Weapon(1, "Rusty Sword", 5, 1, 5));
-            _basicItems.Add(new Weapon(2, "Iron Dagger", 10, 2, 8));
+            _basicItems.Add(new Weapon(001, "Rusty Sword", 5, 1, 5));
+            _basicItems.Add(new Weapon(002, "Iron Dagger", 10, 2, 8));
+
+            _basicItems.Add(new GameItem(901, "Snake Fang", 1));
+            _basicItems.Add(new GameItem(902, "Snake Skin", 2));
         }
 
         public static GameItem CreateGameItem(int itemTypeId)

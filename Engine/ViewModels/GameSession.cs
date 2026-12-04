@@ -23,6 +23,8 @@ namespace Engine.ViewModels
                 OnPropertyChanged(nameof(hasLocationToSouth));
                 OnPropertyChanged(nameof(hasLocationToEast));
                 OnPropertyChanged(nameof(hasLocationToWest));
+
+                GivePlayerQuest();
             }
         }
 
@@ -90,6 +92,17 @@ namespace Engine.ViewModels
             if (hasLocationToWest)
             {
                 currentLocation = currentWorld.LocationAt(currentLocation.xPos - 1, currentLocation.yPos);
+            }
+        }
+
+        private void GivePlayerQuest()
+        {
+            foreach (Quest quest in currentLocation.quests)
+            {
+                if (!currentPlayer.quests.Any(q => q.quest.id == quest.id))
+                {
+                    currentPlayer.quests.Add(new QuestStatus(quest));
+                }
             }
         }
     }
