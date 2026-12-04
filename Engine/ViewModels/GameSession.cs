@@ -48,52 +48,48 @@ namespace Engine.ViewModels
 
         public GameSession()
         {
-            currentPlayer = new Player();
-            currentPlayer.name = "Player 1";
-            currentPlayer.charClass = "Warrior";
-            currentPlayer.health = 100;
-            currentPlayer.experience = 0;
-            currentPlayer.level = 1;
-            currentPlayer.gold = 100;
+            currentPlayer = new Player {
+                name = "Player 1",
+                charClass = "Warrior",
+                health = 100,
+                experience = 0,
+                level = 1,
+                gold = 100
+            };
 
-            WorldFactory factory = new WorldFactory();
-            currentWorld = factory.CreateWorld();
+            currentWorld = WorldFactory.CreateWorld();
             currentLocation = currentWorld.LocationAt(0, -1);
         }
 
         public void MoveNorth()
         {
-            Location newLocation = currentWorld.LocationAt(currentLocation.xPos, currentLocation.yPos + 1);
-            if (newLocation != null)
+            if (hasLocationToNorth)
             {
-                currentLocation = newLocation;
+                currentLocation = currentWorld.LocationAt(currentLocation.xPos, currentLocation.yPos + 1);
             }
         }
 
         public void MoveSouth()
-        {
-            Location newLocation = currentWorld.LocationAt(currentLocation.xPos, currentLocation.yPos - 1);
-            if (newLocation != null)
+        { 
+            if (hasLocationToSouth)
             {
-                currentLocation = newLocation;
+                currentLocation = currentWorld.LocationAt(currentLocation.xPos, currentLocation.yPos - 1);
             }
         }
 
         public void MoveEast()
         {
-            Location newLocation = currentWorld.LocationAt(currentLocation.xPos + 1, currentLocation.yPos);
-            if (newLocation != null)
+            if (hasLocationToEast)
             {
-                currentLocation = newLocation;
+                currentLocation = currentWorld.LocationAt(currentLocation.xPos + 1, currentLocation.yPos);
             }
         }
 
         public void MoveWest()
         {
-            Location newLocation = currentWorld.LocationAt(currentLocation.xPos - 1, currentLocation.yPos);
-            if (newLocation != null)
+            if (hasLocationToWest)
             {
-                currentLocation = newLocation;
+                currentLocation = currentWorld.LocationAt(currentLocation.xPos - 1, currentLocation.yPos);
             }
         }
     }
