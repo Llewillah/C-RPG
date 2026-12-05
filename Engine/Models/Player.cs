@@ -8,6 +8,8 @@ namespace Engine.Models
 {
     public class Player : BaseNotification
     {
+        //propereties
+        #region 
         private string _name;
         private string _charClass;
         private int _health;
@@ -50,10 +52,21 @@ namespace Engine.Models
 
         public ObservableCollection<QuestStatus> quests { get; set; } = new ObservableCollection<QuestStatus>();
 
+        public List<GameItem> weapons => inventory.Where(i => i is Weapon).ToList();
+
+        #endregion
+
         public Player()
         {
             inventory = new ObservableCollection<GameItem>();
             quests = new ObservableCollection<QuestStatus>();
+        }
+
+        public void AddItemToInventory(GameItem item)
+        {
+            inventory.Add(item);
+
+            OnPropertyChanged(nameof(weapons));
         }
     }
 }

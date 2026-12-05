@@ -12,23 +12,23 @@ namespace Engine.Factories
             switch (id)
             {
                 case 1:
-                    Monster snake = new Monster("Snake", "Snake.png", 4, 5, 1);
+                    Monster snake = new Monster("Snake", "Snake.png", 1, 2, 4, 5, 1);
 
-                    AddItem(snake, 9001, 25);
-                    AddItem(snake, 9002, 75);
+                    AddItem(snake, 901, 25);
+                    AddItem(snake, 902, 75);
                     return snake;
                 case 2:
-                    Monster rat = new Monster("Rat", "Rat.png", 5, 5, 1);
+                    Monster rat = new Monster("Rat", "Rat.png", 1, 2, 5, 5, 1);
 
-                    AddItem(rat, 9003, 25);
-                    AddItem(rat, 9004, 75);
+                    AddItem(rat, 903, 25);
+                    AddItem(rat, 904, 75);
 
                     return rat;
                 case 3:
-                    Monster spider = new Monster("Giant Spider", "GiantSpider.png", 10, 10, 3);
+                    Monster spider = new Monster("Giant Spider", "GiantSpider.png", 1, 4, 10, 10, 3);
 
-                    AddItem(spider, 9005, 25);
-                    AddItem(spider, 9006, 75);
+                    AddItem(spider, 905, 25);
+                    AddItem(spider, 906, 75);
 
                     return spider;
                 default:

@@ -7,15 +7,15 @@ namespace Engine.Factories
 {
     public static class ItemFactory
     {
-        private static List<GameItem> _basicItems;
+        private static readonly List<GameItem> _basicItems = _basicItems = new List<GameItem>();
 
         static ItemFactory()
         {
-            _basicItems = new List<GameItem>();
+            //weapons
+            _basicItems.Add(new Weapon(001, "Rusty Sword", 5, 1, 3));
+            _basicItems.Add(new Weapon(002, "Iron Dagger", 10, 2, 5));
 
-            _basicItems.Add(new Weapon(001, "Rusty Sword", 5, 1, 5));
-            _basicItems.Add(new Weapon(002, "Iron Dagger", 10, 2, 8));
-
+            //monster drops
             _basicItems.Add(new GameItem(901, "Snake Fang", 1));
             _basicItems.Add(new GameItem(902, "Snake Skin", 2));
             _basicItems.Add(new GameItem(903, "Rat Tail", 1));
@@ -30,6 +30,11 @@ namespace Engine.Factories
 
             if (item != null) 
             { 
+                if(item is Weapon)
+                {
+                    return (item as Weapon).Clone();
+                }
+
                 return item.Clone();
             }
 

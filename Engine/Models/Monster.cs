@@ -19,16 +19,20 @@ namespace Engine.Models
         }
         public string name { get; set; }
         public string imageName { get; set; }
+        public int minDamage { get; set; }
+        public int maxDamage { get; set; }
         public int maximumHitPoints { get; set; }
         public int rewardExperiencePoints { get; set; }
         public int rewardGold { get; set; }
         
         public ObservableCollection<ItemQuantity> inventory { get; set; }
 
-        public Monster(string monsterName, string monsterImageName, int monsterMaximumHitPoints, int monsterRewardExperiencePoints, int monsterRewardGold)
+        public Monster(string monsterName, string monsterImageName, int monsterMinDamage, int monsterMaxDamage, int monsterMaximumHitPoints, int monsterRewardExperiencePoints, int monsterRewardGold)
         {
             name = monsterName;
-            imageName = string.Format("/Engine;component/Images/Monsters/{0}", monsterImageName);
+            imageName = $"/Engine;component/Images/Monsters/{monsterImageName}";
+            minDamage = monsterMinDamage;
+            maxDamage = monsterMaxDamage;
             maximumHitPoints = monsterMaximumHitPoints;
             currentHitPoints = maximumHitPoints;
             rewardExperiencePoints = monsterRewardExperiencePoints;

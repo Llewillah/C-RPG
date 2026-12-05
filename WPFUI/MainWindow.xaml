@@ -72,7 +72,18 @@
                 <ColumnDefinition Width="3*"/>
                 <ColumnDefinition Width="2*"/>
             </Grid.ColumnDefinitions>
-           
+
+            <!-- Messages -->
+            <Border Grid.Row="0" Grid.Column="0" BorderBrush="Gainsboro" BorderThickness="1">
+                <RichTextBox x:Name="gameMessages" VerticalScrollBarVisibility="Auto">
+                    <RichTextBox.Resources>
+                        <Style TargetType="{x:Type Paragraph}">
+                            <Setter Property="Margin" Value="0"/>
+                        </Style>
+                    </RichTextBox.Resources>
+                </RichTextBox>
+            </Border>
+
             <!-- Location -->
             <Border Grid.Row="0" Grid.Column="1" BorderBrush="Gainsboro" BorderThickness="1">
                 <Grid Margin="3">
@@ -139,7 +150,7 @@
             
         </Grid>
 
-        <!-- Movement -->
+        <!-- Controls -->
         <Grid Grid.Row="2" Grid.Column="1" Background="Beige">
 
             <Grid.RowDefinitions>
@@ -150,6 +161,22 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="255"/>
             </Grid.ColumnDefinitions>
+
+            <Grid Grid.Row="0" Grid.Column="0" Visibility="{Binding hasMonster, Converter={StaticResource BooleanToVisibility}}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="50"/>
+                </Grid.ColumnDefinitions>
+
+                <ComboBox Grid.Row="0" Grid.Column="0" ItemsSource="{Binding currentPlayer.weapons}"  SelectedItem="{Binding currentWeapon}" DisplayMemberPath="itemName" SelectedValue="id"/>
+                <Button Grid.Row="0" Grid.Column="2" Content="Use" Click="OnClickUseWeapon"/>
+            </Grid>
 
             <Grid Grid.Row="0" Grid.Column="1">
                 <Grid.RowDefinitions>

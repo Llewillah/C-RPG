@@ -10,6 +10,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 
 using Engine.ViewModels;
+using Engine.EventArgs;
 
 namespace WPFUI
 {
@@ -18,13 +19,20 @@ namespace WPFUI
     /// </summary>
     public partial class MainWindow : Window
     {
-        private GameSession _gameSession;
+        private GameSession _gameSession = new GameSession();
         public MainWindow()
         {
             InitializeComponent();
-            _gameSession = new GameSession();
+            
+            _gameSession.onMessageRaised += OnGameMessageRaised;
 
             DataContext = _gameSession;
+        }
+
+        private void OnGameMessageRaised(object sender, GameMessageEventArgs e)
+        {
+            gameMessages.Document.Blocks.Add(new Paragraph(new Run(e.message)));
+            gameMessages.ScrollToEnd();
         }
 
         private void OnClick_North(object sender, RoutedEventArgs e)
@@ -45,6 +53,11 @@ namespace WPFUI
         private void OnClick_South(object sender, RoutedEventArgs e)
         {
             _gameSession.MoveSouth();
+        }
+
+        private void OnClickUseWeapon(object sender, RoutedEventArgs e)
+        {
+            _gameSession.AttackMonster();
         }
     }
 }

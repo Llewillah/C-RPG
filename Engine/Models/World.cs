@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Text;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Engine.Models
 {
@@ -15,7 +17,7 @@ namespace Engine.Models
             loc.yPos = yPos;
             loc.name = name;
             loc.description = description;
-            loc.imageName = imageName;
+            loc.imageName = $"/Engine;component/Images/Locations/{imageName}";
 
             _locations.Add(loc);
         }
