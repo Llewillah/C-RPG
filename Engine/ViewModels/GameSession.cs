@@ -85,7 +85,8 @@ namespace Engine.ViewModels
             {
                 name = "Player 1",
                 charClass = "Warrior",
-                health = 10,
+                maximumHitPoints = 10,
+                currentHitPoints = 10,
                 experience = 0,
                 level = 1,
                 gold = 100
@@ -240,13 +241,12 @@ namespace Engine.ViewModels
                 RaiseMessage($"You have defeated the {currentMonster.name}!");
 
                 currentPlayer.experience += currentMonster.rewardExperiencePoints;
-                currentPlayer.gold += currentMonster.rewardGold;
+                currentPlayer.gold += currentMonster.gold;
 
-                foreach (ItemQuantity itemQuantity in currentMonster.inventory)
+                foreach (GameItem gameItem in currentMonster.inventory)
                 {
-                    GameItem item = ItemFactory.CreateGameItem(itemQuantity.itemId);
-                    currentPlayer.AddItemToInventory(item);
-                    RaiseMessage($"You loot {itemQuantity.quantity} {item.itemName}(s).");
+                    currentPlayer.AddItemToInventory(gameItem);
+                    RaiseMessage($"You loot one {gameItem.itemName}");
                 }
 
                 GetMonsterAtLocation();
@@ -261,18 +261,18 @@ namespace Engine.ViewModels
                 }
                 else
                 {
-                    currentPlayer.health -= damageToPlayer;
+                    currentPlayer.currentHitPoints -= damageToPlayer;
                     RaiseMessage($"The {currentMonster.name} hit you for {damageToPlayer} points.");
 
                 }
 
-                if (currentPlayer.health <= 0)
+                if (currentPlayer.currentHitPoints <= 0)
                 {
                     RaiseMessage("");
                     RaiseMessage($"You have been defeated by the {currentMonster.name}! You are taken back home to recover.");
 
                     currentLocation = currentWorld.LocationAt(0, -1);
-                    currentPlayer.health = currentPlayer.level * 10;
+                    currentPlayer.currentHitPoints = currentPlayer.maximumHitPoints;
                 }
             }
         }

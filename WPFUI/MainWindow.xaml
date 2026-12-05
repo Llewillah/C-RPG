@@ -52,7 +52,7 @@
             <Label Grid.Row="1" Grid.Column="0" Content="Class:"/>
             <Label Grid.Row="1" Grid.Column="1" Content="{Binding currentPlayer.charClass}"/>
             <Label Grid.Row="2" Grid.Column="0" Content="Health:"/>
-            <Label Grid.Row="2" Grid.Column="1" Content="{Binding currentPlayer.health}"/>
+            <Label Grid.Row="2" Grid.Column="1" Content="{Binding currentPlayer.currentHitPoints}"/>
             <Label Grid.Row="3" Grid.Column="0" Content="Gold:"/>
             <Label Grid.Row="3" Grid.Column="1" Content="{Binding currentPlayer.gold}"/>
             <Label Grid.Row="4" Grid.Column="0" Content="Level:"/>

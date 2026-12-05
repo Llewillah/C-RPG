@@ -40,7 +40,7 @@ namespace Engine.Factories
         {
             if (RandomNumberGenerator.NumberBetween(1, 100) <= percentage) 
             { 
-                mon.inventory.Add(new ItemQuantity(id, 1));
+                mon.AddItemToInventory(ItemFactory.CreateGameItem(id));
             }
         }
     }
