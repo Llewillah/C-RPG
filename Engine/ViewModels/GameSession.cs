@@ -13,6 +13,7 @@ namespace Engine.ViewModels
         public event EventHandler<GameMessageEventArgs> onMessageRaised;
         private Location _currentLocation;
         private Monster _currentMonster;
+        private Trader _currentTrader;
         public World currentWorld { get; set; }
         public Player currentPlayer { get; set; }
         public Location currentLocation
@@ -31,6 +32,7 @@ namespace Engine.ViewModels
                 CompleteQuestAtLocation();
                 GivePlayerQuest();
                 GetMonsterAtLocation();
+                currentTrader = currentLocation.traderHere;
             }
         }
 
@@ -53,6 +55,18 @@ namespace Engine.ViewModels
         }
 
         public Weapon currentWeapon { get; set; }
+
+        public Trader currentTrader 
+        {
+            get { return _currentTrader; }
+            set 
+            { 
+                _currentTrader = value; 
+
+                OnPropertyChanged(nameof(currentTrader));
+                OnPropertyChanged(nameof(hasTrader));
+            }
+        }
         public bool hasLocationToNorth => currentWorld.LocationAt(currentLocation.xPos, currentLocation.yPos + 1) != null;
 
         public bool hasLocationToSouth => currentWorld.LocationAt(currentLocation.xPos, currentLocation.yPos - 1) != null;
@@ -62,6 +76,8 @@ namespace Engine.ViewModels
         public bool hasLocationToWest => currentWorld.LocationAt(currentLocation.xPos - 1, currentLocation.yPos) != null;
 
         public bool hasMonster => currentMonster != null;
+
+        public bool hasTrader => currentTrader != null;
 
         public GameSession()
         {

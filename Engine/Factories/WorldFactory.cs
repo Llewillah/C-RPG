@@ -20,6 +20,7 @@ namespace Engine.Factories
             world.AddLocation(-1, -1, "Farmer's House",
                 "This is the house of your neighbor, Farmer Ted.",
                 "Farmhouse.png");
+            world.LocationAt(-1, -1).traderHere = TraderFactory.GetTraderByName("Farmer");
 
             world.AddLocation(0, -1, "Home",
                 "This is your home",
@@ -28,6 +29,7 @@ namespace Engine.Factories
             world.AddLocation(-1, 0, "Trading Shop",
                 "The shop of Susan, the trader.",
                 "Trader.png");
+            world.LocationAt(-1, 0).traderHere = TraderFactory.GetTraderByName("Susan");
 
             world.AddLocation(0, 0, "Town square",
                 "You see a fountain here.",
@@ -48,6 +50,7 @@ namespace Engine.Factories
                 "HerbalistsHut.png");
 
             world.LocationAt(0, 1).quests.Add(QuestFactory.GetQuest(1));
+            world.LocationAt(0, 1).traderHere = TraderFactory.GetTraderByName("Herbalist");
 
             world.AddLocation(0, 2, "Herbalist's garden",
                 "There are many plants here, with snakes hiding behind them.",

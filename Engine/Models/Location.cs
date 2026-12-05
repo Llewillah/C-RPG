@@ -15,6 +15,8 @@ namespace Engine.Models
         public List<Quest> quests { get; set; } = new List<Quest>();
         public List<MonsterEncounter> monsters { get; set; } = new List<MonsterEncounter>();
 
+        public Trader traderHere { get; set; }
+
         public void AddMonster(int monsterId, int encounterPercentage)
         {
             if (monsters.Exists(m => m.monsterId == monsterId))

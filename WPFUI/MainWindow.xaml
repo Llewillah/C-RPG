@@ -195,6 +195,8 @@
                         Visibility="{Binding hasLocationToNorth, Converter={StaticResource BooleanToVisibility}}"/>
                 <Button Grid.Row="1" Grid.Column="0" Height ="25" Width="65" Margin="10" Content="West" Click="OnClick_West"
                         Visibility="{Binding hasLocationToWest, Converter={StaticResource BooleanToVisibility}}"/>
+                <Button Grid.Row="1" Grid.Column="1" Height ="25" Width="65" Margin="10" Content="Trader" Click="OnClick_UseTrader"
+                        Visibility="{Binding hasTrader, Converter={StaticResource BooleanToVisibility}}"/>
                 <Button Grid.Row="1" Grid.Column="2" Height ="25" Width="65" Margin="10" Content="East" Click="OnClick_East"
                         Visibility="{Binding hasLocationToEast, Converter={StaticResource BooleanToVisibility}}"/>
                 <Button Grid.Row="2" Grid.Column="1" Height ="25" Width="65" Margin="10" Content="South" Click="OnClick_South"
