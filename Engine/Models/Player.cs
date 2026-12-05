@@ -68,5 +68,23 @@ namespace Engine.Models
 
             OnPropertyChanged(nameof(weapons));
         }
+
+        public void RemoveItemFromInventory(GameItem item)
+        {
+            inventory.Remove(item);
+            OnPropertyChanged(nameof(weapons));
+        }
+
+        public bool HasAllItems(List<ItemQuantity> items) 
+        {
+            foreach (ItemQuantity item in items)
+            {
+                if (inventory.Count(i => i.itemId == item.itemId) < item.quantity)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
     }
 }
