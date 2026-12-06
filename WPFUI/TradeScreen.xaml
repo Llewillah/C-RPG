@@ -27,17 +27,18 @@
         <Label Grid.Row="1" Grid.Column="0" HorizontalAlignment="Center" Content="Inventory"/>
         <Label Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center" Content="Trader Inventory"/>
 
-        <DataGrid Grid.Row="2" Grid.Column="0" Margin="10" ItemsSource="{Binding currentPlayer.inventory}"
+        <DataGrid Grid.Row="2" Grid.Column="0" Margin="10" ItemsSource="{Binding currentPlayer.groupedInventory}"
                   AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" VerticalScrollBarVisibility="Auto">
 
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Item" IsReadOnly="True" Width="*" Binding="{Binding Path=itemName}"/>
-                <DataGridTextColumn Header="Price" IsReadOnly="True" Width="Auto" Binding="{Binding Path=price}"/>
+                <DataGridTextColumn Header="Item" IsReadOnly="True" Width="*" Binding="{Binding Path=item.itemName}"/>
+                <DataGridTextColumn Header="Price" IsReadOnly="True" Width="Auto" Binding="{Binding Path=item.price}"/>
+                <DataGridTextColumn Header="Quantity" IsReadOnly="True" Width="Auto" Binding="{Binding Path=quantity}"/>
 
                 <DataGridTemplateColumn MinWidth="75">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <Button Content="Sell" Width="55" Click="OnClick_Sell"/>
+                            <Button Content="Sell 1" Width="55" Click="OnClick_Sell"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
@@ -47,16 +48,17 @@
 
 
 
-        <DataGrid Grid.Row="2" Grid.Column="1" Margin="10" ItemsSource="{Binding currentTrader.inventory}"
+        <DataGrid Grid.Row="2" Grid.Column="1" Margin="10" ItemsSource="{Binding currentTrader.groupedInventory}"
                   AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" VerticalScrollBarVisibility="Auto">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Item" IsReadOnly="True" Width="*" Binding="{Binding Path=itemName}"/>
-                <DataGridTextColumn Header="Price" IsReadOnly="True" Width="Auto" Binding="{Binding Path=price}"/>
+                <DataGridTextColumn Header="Item" IsReadOnly="True" Width="*" Binding="{Binding Path=item.itemName}"/>
+                <DataGridTextColumn Header="Price" IsReadOnly="True" Width="Auto" Binding="{Binding Path=item.price}"/>
+                <DataGridTextColumn Header="Quantity" IsReadOnly="True" Width="Auto" Binding="{Binding Path=quantity}"/>
 
                 <DataGridTemplateColumn MinWidth="75">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <Button Content="Buy" Width="55" Click="OnClick_Buy"/>
+                            <Button Content="Buy 1" Width="55" Click="OnClick_Buy"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>

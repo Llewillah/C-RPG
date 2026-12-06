@@ -127,10 +127,11 @@
 
             <TabControl>
                 <TabItem Header="Inventory">
-                    <DataGrid ItemsSource="{Binding currentPlayer.inventory}" AutoGenerateColumns="False" HeadersVisibility="Column">
+                    <DataGrid ItemsSource="{Binding currentPlayer.groupedInventory}" AutoGenerateColumns="False" HeadersVisibility="Column">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Name" Binding="{Binding itemName}" Width="*" />
-                            <DataGridTextColumn Header="Price" Binding="{Binding price}" Width="Auto" />
+                            <DataGridTextColumn Header="Name" Binding="{Binding item.itemName}" Width="*" />
+                            <DataGridTextColumn Header="Price" Binding="{Binding item.price}" Width="Auto" />
+                            <DataGridTextColumn Header="Quantity" Binding="{Binding quantity}" Width="Auto" />
                         </DataGrid.Columns>
                     </DataGrid>    
                 </TabItem>

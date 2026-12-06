@@ -27,15 +27,15 @@ namespace WPFUI
 
         private void OnClick_Buy(object sender, RoutedEventArgs e)
         {
-            GameItem item = ((FrameworkElement)sender).DataContext as GameItem;
+            GroupedInventoryItem groupedInventory = ((FrameworkElement)sender).DataContext as GroupedInventoryItem;
 
-            if (item != null) 
+            if (groupedInventory != null) 
             {
-                if (session.currentPlayer.gold >= item.price)
+                if (session.currentPlayer.gold >= groupedInventory.item.price)
                 {
-                    session.currentPlayer.gold -= item.price;
-                    session.currentTrader.RemoveItemFromInventory(item);
-                    session.currentPlayer.AddItemToInventory(item);
+                    session.currentPlayer.gold -= groupedInventory.item.price;
+                    session.currentTrader.RemoveItemFromInventory(groupedInventory.item);
+                    session.currentPlayer.AddItemToInventory(groupedInventory.item);
                 }
                 else 
                 { 
@@ -46,13 +46,13 @@ namespace WPFUI
 
         private void OnClick_Sell(object sender, RoutedEventArgs e)
         {
-            GameItem item = ((FrameworkElement)sender).DataContext as GameItem;
+            GroupedInventoryItem groupedInventory = ((FrameworkElement)sender).DataContext as GroupedInventoryItem;
 
-            if (item != null) 
+            if (groupedInventory != null) 
             {
-                session.currentPlayer.gold += item.price;
-                session.currentTrader.AddItemToInventory(item);
-                session.currentPlayer.RemoveItemFromInventory(item);
+                session.currentPlayer.gold += groupedInventory.item.price;
+                session.currentTrader.AddItemToInventory(groupedInventory.item);
+                session.currentPlayer.RemoveItemFromInventory(groupedInventory.item);
             }
         }
 

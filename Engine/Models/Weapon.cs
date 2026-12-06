@@ -8,7 +8,7 @@ namespace Engine.Models
     {
         public int minDamage { get; set; }
         public int maxDamage { get; set; }
-        public Weapon(int id, string name, int itemPrice, int minDmg, int maxDmg) : base(id, name, itemPrice)
+        public Weapon(int id, string name, int itemPrice, int minDmg, int maxDmg) : base(id, name, itemPrice, true)
         {
             minDamage = minDmg;
             maxDamage = maxDmg;
