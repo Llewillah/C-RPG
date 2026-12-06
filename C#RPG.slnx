@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="Engine/Engine.csproj" Id="cabbbf85-9acd-426b-a264-c4c889557243" />
+  <Project Path="EngineTest/EngineTest.csproj" Id="a3e4859b-deee-47c3-a710-2d0576d6d9a1" />
   <Project Path="WPFUI/WPFUI.csproj" />
 </Solution>

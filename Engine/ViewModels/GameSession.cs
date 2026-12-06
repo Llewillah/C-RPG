@@ -275,7 +275,7 @@ namespace Engine.ViewModels
         private void OnCurrentPlayerKilled(object sender, System.EventArgs eventArgs) 
         {
             RaiseMessage("");
-            RaiseMessage($"You have been defeated by {currentMonster.name}!");
+            RaiseMessage("You have been defeated!");
 
             currentLocation = currentWorld.LocationAt(0, -1);
             currentPlayer.FullHeal();
