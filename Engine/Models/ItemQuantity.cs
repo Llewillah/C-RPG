@@ -6,8 +6,8 @@ namespace Engine.Models
 {
     public class ItemQuantity
     {
-        public int itemId { get; set; }
-        public int quantity { get; set; }
+        public int itemId { get;}
+        public int quantity { get;}
 
         public ItemQuantity(int id, int qty)
         {

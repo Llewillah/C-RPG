@@ -6,8 +6,8 @@ namespace Engine.Models
 {
     public class Weapon: GameItem
     {
-        public int minDamage { get; set; }
-        public int maxDamage { get; set; }
+        public int minDamage { get; }
+        public int maxDamage { get; }
         public Weapon(int id, string name, int itemPrice, int minDmg, int maxDmg) : base(id, name, itemPrice, true)
         {
             minDamage = minDmg;

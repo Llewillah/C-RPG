@@ -6,11 +6,11 @@ namespace Engine.Models
 {
     public class GameItem
     {
-        public int itemId { get; set; }
-        public string itemName { get; set; }
-        public int price { get; set; }
+        public int itemId { get;}
+        public string itemName { get;}
+        public int price { get;}
 
-        public bool isUnique { get; set; }
+        public bool isUnique { get;}
 
         public GameItem(int id, string name, int itemPrice, bool isUnique = false)
         {

@@ -33,7 +33,7 @@ namespace WPFUI
             {
                 if (session.currentPlayer.gold >= groupedInventory.item.price)
                 {
-                    session.currentPlayer.gold -= groupedInventory.item.price;
+                    session.currentPlayer.SpendGold(groupedInventory.item.price);
                     session.currentTrader.RemoveItemFromInventory(groupedInventory.item);
                     session.currentPlayer.AddItemToInventory(groupedInventory.item);
                 }
@@ -50,7 +50,7 @@ namespace WPFUI
 
             if (groupedInventory != null) 
             {
-                session.currentPlayer.gold += groupedInventory.item.price;
+                session.currentPlayer.AddGold(groupedInventory.item.price);
                 session.currentTrader.AddItemToInventory(groupedInventory.item);
                 session.currentPlayer.RemoveItemFromInventory(groupedInventory.item);
             }

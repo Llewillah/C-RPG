@@ -6,14 +6,14 @@ namespace Engine.Models
 {
     public class Quest
     {
-        public int id { get; set; }
-        public string name { get; set; }
-        public string description { get; set; }
+        public int id { get;}
+        public string name { get; }
+        public string description { get; }
 
-        public List<ItemQuantity> requiredItems { get; set; }
-        public List<ItemQuantity> rewardItems { get; set; }
-        public int rewardExperiencePoints { get; set; }
-        public int rewardGold { get; set; }
+        public List<ItemQuantity> requiredItems { get;}
+        public List<ItemQuantity> rewardItems { get; }
+        public int rewardExperiencePoints { get; }
+        public int rewardGold { get; }
 
         public Quest(int questId, string questName, string questDescription, List<ItemQuantity> itemsRequired, List<ItemQuantity> itemsRewarded, int experienceReward, int goldReward)
         {

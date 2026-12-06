@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
 
 
 namespace Engine.Models
@@ -9,52 +10,116 @@ namespace Engine.Models
         private int _currentHitPoints;
         private int _maximumHitPoints;
         private int _gold;
+        private int _level;
 
         public string name 
         {
             get { return _name; }
-            set 
+            private set 
             { 
                 _name = value;
-                OnPropertyChanged(nameof(name));
+                OnPropertyChanged();
             }
         }
 
         public int currentHitPoints
         {
             get { return _currentHitPoints; }
-            set
+            private set
             {
                 _currentHitPoints = value;
-                OnPropertyChanged(nameof(currentHitPoints));
+                OnPropertyChanged();
             }
         }
 
         public int maximumHitPoints
         {
             get { return _maximumHitPoints; }
-            set
+            protected set
             {
                 _maximumHitPoints = value;
-                OnPropertyChanged(nameof(maximumHitPoints));
+                OnPropertyChanged();
             }
         }
 
         public int gold
         {
             get { return _gold; }
-            set
+            private set
             {
                 _gold = value;
-                OnPropertyChanged(nameof(gold));
+                OnPropertyChanged();
             }
         }
 
-        public ObservableCollection<GameItem> inventory { get; set; } = new ObservableCollection<GameItem>();
+        public int level { 
+            get { return _level; } 
+            protected set 
+            {
+                _level = value;
+                OnPropertyChanged();
+            } 
+        }
 
-        public ObservableCollection<GroupedInventoryItem> groupedInventory { get; set; } = new ObservableCollection<GroupedInventoryItem>();
+        public ObservableCollection<GameItem> inventory { get;} = new ObservableCollection<GameItem>();
+
+        public ObservableCollection<GroupedInventoryItem> groupedInventory { get;} = new ObservableCollection<GroupedInventoryItem>();
 
         public List<GameItem> weapons => inventory.Where(i => i is Weapon).ToList();
+
+        public bool isDead => currentHitPoints <= 0;
+
+        public event EventHandler OnKilled;
+
+        protected LivingEntity(string name, int maximumHitPoints, int gold, int level = 1)
+        {
+            this.name = name;
+            this.maximumHitPoints = maximumHitPoints;
+            this.currentHitPoints = maximumHitPoints;
+            this.gold = gold;
+            this.level = level;
+        }
+
+        public void TakeDamage(int damage) 
+        {
+            currentHitPoints -= damage;
+
+            if (isDead) 
+            {
+                currentHitPoints = 0;
+                RaiseOnKilledEvent();
+            }
+        }
+
+        public void Heal(int heal) 
+        {
+            currentHitPoints += heal;
+
+            if (currentHitPoints >= maximumHitPoints) 
+            {
+                FullHeal();
+            }
+        }
+
+        public void FullHeal() 
+        {
+            currentHitPoints = maximumHitPoints;
+        }
+
+        public void AddGold(int gold) 
+        {
+            this.gold += gold; 
+        }
+
+        public void SpendGold(int gold) 
+        {
+            if (gold > this.gold) 
+            {
+                throw new ArgumentOutOfRangeException($"{name} only has {this.gold} gold");
+            }
+
+            this.gold -= gold;
+        }
 
         public void AddItemToInventory(GameItem item)
         {
@@ -81,8 +146,12 @@ namespace Engine.Models
         {
             inventory.Remove(item);
 
-            GroupedInventoryItem groupedInventoryItemToRemove = groupedInventory.FirstOrDefault(g => g.item.itemId == item.itemId);
+            GroupedInventoryItem groupedInventoryItemToRemove = item.isUnique ? groupedInventory.FirstOrDefault(g => g.item == item) :
+                groupedInventory.FirstOrDefault(g => g.item.itemId == item.itemId);
 
+            
+            
+            
             if (groupedInventoryItemToRemove != null)
             {
                 if (groupedInventoryItemToRemove.quantity == 1)
@@ -96,6 +165,11 @@ namespace Engine.Models
             }
 
             OnPropertyChanged(nameof(weapons));
+        }
+
+        private void RaiseOnKilledEvent() 
+        {
+            OnKilled?.Invoke(this, new System.EventArgs());
         }
     }
 }

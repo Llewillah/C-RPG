@@ -11,11 +11,31 @@ namespace Engine.ViewModels
     public class GameSession : BaseNotification
     {
         public event EventHandler<GameMessageEventArgs> onMessageRaised;
+        private Player _currentPlayer;
         private Location _currentLocation;
         private Monster _currentMonster;
         private Trader _currentTrader;
-        public World currentWorld { get; set; }
-        public Player currentPlayer { get; set; }
+        public World currentWorld { get; }
+        public Player currentPlayer 
+        { get 
+            { return _currentPlayer; }
+            set 
+            {
+                if (_currentPlayer != null) 
+                {
+                    _currentPlayer.OnKilled -= OnCurrentPlayerKilled;
+                    _currentPlayer.OnLeveledUp -= OnCurrentPlayerLeveledUp;
+                }
+
+                _currentPlayer = value;
+
+                if (_currentPlayer != null) 
+                {
+                    _currentPlayer.OnKilled += OnCurrentPlayerKilled;
+                    _currentPlayer.OnLeveledUp += OnCurrentPlayerLeveledUp;
+                }
+            } 
+        }
         public Location currentLocation
         {
             get { return _currentLocation; }
@@ -23,7 +43,7 @@ namespace Engine.ViewModels
             {
                 _currentLocation = value;
 
-                OnPropertyChanged(nameof(currentLocation));
+                OnPropertyChanged();
                 OnPropertyChanged(nameof(hasLocationToNorth));
                 OnPropertyChanged(nameof(hasLocationToSouth));
                 OnPropertyChanged(nameof(hasLocationToEast));
@@ -41,16 +61,23 @@ namespace Engine.ViewModels
             get { return _currentMonster; }
             set
             {
+                if (_currentMonster != null) 
+                {
+                    _currentMonster.OnKilled -= OnCurrentMonsterKilled;
+                }
+                
                 _currentMonster = value;
-
-                OnPropertyChanged(nameof(currentMonster));
-                OnPropertyChanged(nameof(hasMonster));
 
                 if (currentMonster != null)
                 {
+                    _currentMonster.OnKilled += OnCurrentMonsterKilled;
+
                     RaiseMessage("");
                     RaiseMessage($"You see a {currentMonster.name} here!");
                 }
+
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(hasMonster));
             }
         }
 
@@ -63,7 +90,7 @@ namespace Engine.ViewModels
             { 
                 _currentTrader = value; 
 
-                OnPropertyChanged(nameof(currentTrader));
+                OnPropertyChanged();
                 OnPropertyChanged(nameof(hasTrader));
             }
         }
@@ -81,15 +108,8 @@ namespace Engine.ViewModels
 
         public GameSession()
         {
-            currentPlayer = new Player
+            currentPlayer = new Player("Player 1", "Warror", 0, 10, 0)
             {
-                name = "Player 1",
-                charClass = "Warrior",
-                maximumHitPoints = 10,
-                currentHitPoints = 10,
-                experience = 0,
-                level = 1,
-                gold = 100
             };
 
             currentWorld = WorldFactory.CreateWorld();
@@ -155,13 +175,14 @@ namespace Engine.ViewModels
                         RaiseMessage($"You have completed the '{quest.name}' quest!");
                         RaiseMessage($"You receive {quest.rewardExperiencePoints} experience points");
                         RaiseMessage($"You receive {quest.rewardGold} gold");
-                        currentPlayer.experience += quest.rewardExperiencePoints;
-                        currentPlayer.gold += quest.rewardGold;
+                        currentPlayer.AddExperience(quest.rewardExperiencePoints);
+                        currentPlayer.AddGold(quest.rewardGold);
                         foreach (ItemQuantity itemQuantity in quest.rewardItems)
                         {
                             GameItem rewardItem = ItemFactory.CreateGameItem(itemQuantity.itemId);
-                            currentPlayer.AddItemToInventory(rewardItem);
                             RaiseMessage($"You receive a {rewardItem.itemName}");
+                            currentPlayer.AddItemToInventory(rewardItem);
+                           
                         }
                         questToComplete.isCompleted = true;
                     }
@@ -204,11 +225,6 @@ namespace Engine.ViewModels
             currentMonster = currentLocation.GetMonster();
         }
 
-        private void RaiseMessage(string message)
-        {
-            onMessageRaised?.Invoke(this, new GameMessageEventArgs(message));
-        }
-
         public void AttackMonster()
         {
             if (currentWeapon == null)
@@ -231,24 +247,12 @@ namespace Engine.ViewModels
             }
             else
             {
-                currentMonster.currentHitPoints -= damageToMonster;
                 RaiseMessage($"You hit the {currentMonster.name} for {damageToMonster} points.");
+                currentMonster.TakeDamage(damageToMonster);
             }
 
-            if (currentMonster.currentHitPoints <= 0)
+            if (currentMonster.isDead) 
             {
-                RaiseMessage("");
-                RaiseMessage($"You have defeated the {currentMonster.name}!");
-
-                currentPlayer.experience += currentMonster.rewardExperiencePoints;
-                currentPlayer.gold += currentMonster.gold;
-
-                foreach (GameItem gameItem in currentMonster.inventory)
-                {
-                    currentPlayer.AddItemToInventory(gameItem);
-                    RaiseMessage($"You loot one {gameItem.itemName}");
-                }
-
                 GetMonsterAtLocation();
             }
             else
@@ -261,20 +265,48 @@ namespace Engine.ViewModels
                 }
                 else
                 {
-                    currentPlayer.currentHitPoints -= damageToPlayer;
                     RaiseMessage($"The {currentMonster.name} hit you for {damageToPlayer} points.");
+                    currentPlayer.TakeDamage(damageToPlayer);
 
-                }
-
-                if (currentPlayer.currentHitPoints <= 0)
-                {
-                    RaiseMessage("");
-                    RaiseMessage($"You have been defeated by the {currentMonster.name}! You are taken back home to recover.");
-
-                    currentLocation = currentWorld.LocationAt(0, -1);
-                    currentPlayer.currentHitPoints = currentPlayer.maximumHitPoints;
                 }
             }
+        }
+
+        private void OnCurrentPlayerKilled(object sender, System.EventArgs eventArgs) 
+        {
+            RaiseMessage("");
+            RaiseMessage($"You have been defeated by {currentMonster.name}!");
+
+            currentLocation = currentWorld.LocationAt(0, -1);
+            currentPlayer.FullHeal();
+        }
+
+        private void OnCurrentMonsterKilled(object sender, System.EventArgs eventArgs) 
+        {
+            RaiseMessage("");
+            RaiseMessage($"You have defeated the {currentMonster.name}!");
+
+            RaiseMessage($"You receive {currentMonster.rewardExperiencePoints} experience");
+            currentPlayer.AddExperience(currentMonster.rewardExperiencePoints);
+
+            RaiseMessage($"You receive {currentMonster.gold} gold");
+            currentPlayer.AddGold(currentMonster.gold);
+
+            foreach (GameItem item in currentMonster.inventory) 
+            {
+                RaiseMessage($"You recieve one {item.itemName}");
+                currentPlayer.AddItemToInventory(item);
+            }
+        }
+
+        private void OnCurrentPlayerLeveledUp(object sender, System.EventArgs eventArgs) 
+        {
+            RaiseMessage($"You are now level {currentPlayer.level}!");
+        }
+
+        private void RaiseMessage(string message)
+        {
+            onMessageRaised?.Invoke(this, new GameMessageEventArgs(message));
         }
     }
 }

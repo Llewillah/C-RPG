@@ -6,7 +6,7 @@ namespace Engine.Models
 {
     public class MonsterEncounter
     {
-        public int monsterId { get; set; }
+        public int monsterId { get;}
         public int encounterPercentage { get; set; }
 
         public MonsterEncounter(int monsterId, int encounterPercentage)

@@ -12,14 +12,7 @@ namespace Engine.Models
 
         internal void AddLocation(int xPos, int yPos, string name, string description, string imageName)
         {
-            Location loc = new Location();
-            loc.xPos = xPos;
-            loc.yPos = yPos;
-            loc.name = name;
-            loc.description = description;
-            loc.imageName = $"/Engine;component/Images/Locations/{imageName}";
-
-            _locations.Add(loc);
+            _locations.Add(new Location(xPos, yPos, name, name, $"/Engine;component/Images/Locations/{imageName}"));
         }
 
         public Location LocationAt(int xPos, int yPos)

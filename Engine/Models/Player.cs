@@ -9,30 +9,32 @@ namespace Engine.Models
         #region 
         private string _charClass;
         private int _experience;
-        private int _level;
 
         public string charClass 
         { 
             get { return _charClass; } 
-            set { _charClass = value; OnPropertyChanged(nameof(charClass)); } 
+            set { _charClass = value; OnPropertyChanged(); } 
         }
         public int experience 
         { 
             get { return _experience; } 
-            set { _experience = value; OnPropertyChanged(nameof(experience)); } 
-        }
-        public int level 
-        { 
-            get { return _level; } 
-            set { _level = value; OnPropertyChanged(nameof(level)); } 
+            private set { 
+                _experience = value; 
+                OnPropertyChanged();
+                SetLevel();
+            } 
         }
 
-        public ObservableCollection<QuestStatus> quests { get; set; } = new ObservableCollection<QuestStatus>();
+        public ObservableCollection<QuestStatus> quests { get;} = new ObservableCollection<QuestStatus>();
 
         #endregion
 
-        public Player()
+        public event EventHandler OnLeveledUp;
+
+        public Player(string name, string charClass, int experience, int maximumHitPoints, int gold) : base(name, maximumHitPoints, gold) 
         {
+            this.charClass = charClass;
+            this.experience = experience;
         }
 
         public bool HasAllItems(List<ItemQuantity> items) 
@@ -45,6 +47,25 @@ namespace Engine.Models
                 }
             }
             return true;
+        }
+
+        public void AddExperience(int experience) 
+        {
+            this.experience += experience;
+        }
+
+        private void SetLevel() 
+        {
+            int originalLevel = level;
+
+            level = experience / 100 + 1;
+
+            if (level != originalLevel) 
+            {
+                maximumHitPoints = level * 10;
+
+                OnLeveledUp?.Invoke(this, System.EventArgs.Empty);
+            }
         }
     }
 }

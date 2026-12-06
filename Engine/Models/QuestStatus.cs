@@ -4,10 +4,19 @@ using System.Text;
 
 namespace Engine.Models
 {
-    public class QuestStatus
+    public class QuestStatus : BaseNotification
     {
-        public Quest quest { get; set; }
-        public bool isCompleted { get; set; }
+        private bool _isCompleted;
+        public Quest quest { get;}
+        public bool isCompleted
+        {
+            get { return _isCompleted; }
+            set
+            {
+                _isCompleted = value;
+                OnPropertyChanged();
+            }
+        }
 
         public QuestStatus(Quest quest)
         {

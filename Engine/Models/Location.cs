@@ -1,21 +1,31 @@
 ﻿using Engine.Factories;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Text;
 
 namespace Engine.Models
 {
     public class Location
     {
-        public int xPos { get; set; }
-        public int yPos { get; set; }
-        public string name { get; set; }
-        public string description { get; set; }
-        public string imageName { get; set; }
-        public List<Quest> quests { get; set; } = new List<Quest>();
-        public List<MonsterEncounter> monsters { get; set; } = new List<MonsterEncounter>();
+        public int xPos { get;}
+        public int yPos { get;}
+        public string name { get;}
+        public string description { get;}
+        public string imageName { get;}
+        public List<Quest> quests { get; } = new List<Quest>();
+        public List<MonsterEncounter> monsters { get;} = new List<MonsterEncounter>();
 
         public Trader traderHere { get; set; }
+
+        public Location(int xPos, int yPos, string name, string description, string imageName)
+        {
+            this.xPos = xPos;
+            this.yPos = yPos;
+            this.name = name;
+            this.description = description;
+            this.imageName = imageName;
+        }
 
         public void AddMonster(int monsterId, int encounterPercentage)
         {
