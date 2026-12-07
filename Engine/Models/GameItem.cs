@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Engine.Actions;
 
 namespace Engine.Models
 {
@@ -18,23 +16,26 @@ namespace Engine.Models
         public string itemName { get;}
         public int price { get;}
         public bool isUnique { get;}
-        public int minDamage { get; }
-        public int maxDamage { get; }
+        public IAction action { get; set; }
 
-        public GameItem(ItemType type, int itemId, string itemName, int price, bool isUnique = false, int minDamage = 0, int maxDamage = 0)
+        public GameItem(ItemType type, int itemId, string itemName, int price, bool isUnique = false, IAction action = null)
         {
             this.type = type;
             this.itemId = itemId;
             this.itemName = itemName;
             this.price = price;
             this.isUnique = isUnique;
-            this.minDamage = minDamage;
-            this.maxDamage = maxDamage;
-       }
+            this.action = action;
+        }
+
+        public void PerformAction(LivingEntity actor, LivingEntity target) 
+        {
+            action?.Execute(actor, target);
+        }
 
         public GameItem Clone() 
         {
-            return new GameItem(type, itemId, itemName, price, isUnique, minDamage, maxDamage);
+            return new GameItem(type, itemId, itemName, price, isUnique, action);
         }
     }
 }

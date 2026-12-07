@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Engine.Actions;
 using Engine.Models;
 
 namespace Engine.Factories
@@ -36,7 +37,11 @@ namespace Engine.Factories
 
         private static void BuildWeaponItem(int id, string name, int price, int minDamage, int maxDamage)
         {
-            _basicItems.Add(new GameItem(GameItem.ItemType.Weapon, id, name, price, true, minDamage, maxDamage));
+            GameItem weapon = new GameItem(GameItem.ItemType.Weapon, id, name, price, true);
+
+            weapon.action = new AttackWithWeapon(weapon, minDamage, maxDamage);
+
+            _basicItems.Add(weapon);
         }
     }
 }

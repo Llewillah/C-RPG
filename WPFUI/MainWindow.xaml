@@ -175,7 +175,7 @@
                     <ColumnDefinition Width="50"/>
                 </Grid.ColumnDefinitions>
 
-                <ComboBox Grid.Row="0" Grid.Column="0" ItemsSource="{Binding currentPlayer.weapons}"  SelectedItem="{Binding currentWeapon}" DisplayMemberPath="itemName" SelectedValue="id"/>
+                <ComboBox Grid.Row="0" Grid.Column="0" ItemsSource="{Binding currentPlayer.weapons}"  SelectedItem="{Binding currentPlayer.currentWeapon}" DisplayMemberPath="itemName" SelectedValue="id"/>
                 <Button Grid.Row="0" Grid.Column="2" Content="Use" Click="OnClickUseWeapon"/>
             </Grid>
 

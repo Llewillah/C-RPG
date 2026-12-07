@@ -25,6 +25,7 @@ namespace Engine.ViewModels
                 {
                     _currentPlayer.OnKilled -= OnCurrentPlayerKilled;
                     _currentPlayer.OnLeveledUp -= OnCurrentPlayerLeveledUp;
+                    _currentPlayer.OnActionPerformed -= OnCurrentPlayerActionPerformed;
                 }
 
                 _currentPlayer = value;
@@ -33,6 +34,7 @@ namespace Engine.ViewModels
                 {
                     _currentPlayer.OnKilled += OnCurrentPlayerKilled;
                     _currentPlayer.OnLeveledUp += OnCurrentPlayerLeveledUp;
+                    _currentPlayer.OnActionPerformed += OnCurrentPlayerActionPerformed;
                 }
             } 
         }
@@ -80,8 +82,6 @@ namespace Engine.ViewModels
                 OnPropertyChanged(nameof(hasMonster));
             }
         }
-
-        public GameItem currentWeapon { get; set; }
 
         public Trader currentTrader 
         {
@@ -227,7 +227,7 @@ namespace Engine.ViewModels
 
         public void AttackMonster()
         {
-            if (currentWeapon == null)
+            if (currentPlayer.currentWeapon == null)
             {
                 RaiseMessage("You have no weapon to attack with!");
                 return;
@@ -239,17 +239,7 @@ namespace Engine.ViewModels
                 return;
             }
 
-            int damageToMonster = RandomNumberGenerator.NumberBetween(currentWeapon.minDamage, currentWeapon.maxDamage);
-
-            if (damageToMonster == 0)
-            {
-                RaiseMessage($"You missed the {currentMonster.name}!");
-            }
-            else
-            {
-                RaiseMessage($"You hit the {currentMonster.name} for {damageToMonster} points.");
-                currentMonster.TakeDamage(damageToMonster);
-            }
+            currentPlayer.UseCurrentWeapon(currentMonster);
 
             if (currentMonster.isDead) 
             {
@@ -302,6 +292,11 @@ namespace Engine.ViewModels
         private void OnCurrentPlayerLeveledUp(object sender, System.EventArgs eventArgs) 
         {
             RaiseMessage($"You are now level {currentPlayer.level}!");
+        }
+
+        private void OnCurrentPlayerActionPerformed(object sender, string result)
+        {
+            RaiseMessage(result);
         }
 
         private void RaiseMessage(string message)
