@@ -65,7 +65,7 @@ namespace Engine.Models
 
         public ObservableCollection<GroupedInventoryItem> groupedInventory { get;} = new ObservableCollection<GroupedInventoryItem>();
 
-        public List<GameItem> weapons => inventory.Where(i => i is Weapon).ToList();
+        public List<GameItem> weapons => inventory.Where(i => i.type == GameItem.ItemType.Weapon).ToList();
 
         public bool isDead => currentHitPoints <= 0;
 

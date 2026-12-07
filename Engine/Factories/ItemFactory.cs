@@ -12,33 +12,31 @@ namespace Engine.Factories
         static ItemFactory()
         {
             //weapons
-            _basicItems.Add(new Weapon(001, "Rusty Sword", 5, 1, 3));
-            _basicItems.Add(new Weapon(002, "Iron Dagger", 10, 2, 5));
+            BuildWeaponItem(001, "Rusty Sword", 5, 1, 3);
+            BuildWeaponItem(002, "Iron Dagger", 10, 2, 5);
 
             //monster drops
-            _basicItems.Add(new GameItem(901, "Snake Fang", 1));
-            _basicItems.Add(new GameItem(902, "Snake Skin", 2));
-            _basicItems.Add(new GameItem(903, "Rat Tail", 1));
-            _basicItems.Add(new GameItem(904, "Rat Fur", 2));
-            _basicItems.Add(new GameItem(905, "Spider Fang", 1));
-            _basicItems.Add(new GameItem(906, "Spider Silk", 2));
+            BuildMiscellaneousItem(901, "Snake Fang", 1);
+            BuildMiscellaneousItem(902, "Snake Skin", 2);
+            BuildMiscellaneousItem(903, "Rat Tail", 1);
+            BuildMiscellaneousItem(904, "Rat Fur", 2);
+            BuildMiscellaneousItem(905, "Spider Fang", 1);
+            BuildMiscellaneousItem(906, "Spider Silk", 2);
         }
 
         public static GameItem CreateGameItem(int itemTypeId)
         {
-            GameItem item = _basicItems.FirstOrDefault(item => item.itemId == itemTypeId);
+            return _basicItems.FirstOrDefault(item => item.itemId == itemTypeId)?.Clone();
+        }
 
-            if (item != null) 
-            { 
-                if(item is Weapon)
-                {
-                    return (item as Weapon).Clone();
-                }
+        private static void BuildMiscellaneousItem(int id, string name, int price)  
+        {
+            _basicItems.Add(new GameItem(GameItem.ItemType.Miscellaneous, id, name, price));
+        }
 
-                return item.Clone();
-            }
-
-            return null;
+        private static void BuildWeaponItem(int id, string name, int price, int minDamage, int maxDamage)
+        {
+            _basicItems.Add(new GameItem(GameItem.ItemType.Weapon, id, name, price, true, minDamage, maxDamage));
         }
     }
 }

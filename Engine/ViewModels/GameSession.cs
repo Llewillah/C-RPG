@@ -81,7 +81,7 @@ namespace Engine.ViewModels
             }
         }
 
-        public Weapon currentWeapon { get; set; }
+        public GameItem currentWeapon { get; set; }
 
         public Trader currentTrader 
         {
