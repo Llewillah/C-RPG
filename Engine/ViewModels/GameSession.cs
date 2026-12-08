@@ -16,12 +16,13 @@ namespace Engine.ViewModels
         private Monster _currentMonster;
         private Trader _currentTrader;
         public World currentWorld { get; }
-        public Player currentPlayer 
-        { get 
+        public Player currentPlayer
+        {
+            get
             { return _currentPlayer; }
-            set 
+            set
             {
-                if (_currentPlayer != null) 
+                if (_currentPlayer != null)
                 {
                     _currentPlayer.OnKilled -= OnCurrentPlayerKilled;
                     _currentPlayer.OnLeveledUp -= OnCurrentPlayerLeveledUp;
@@ -30,13 +31,13 @@ namespace Engine.ViewModels
 
                 _currentPlayer = value;
 
-                if (_currentPlayer != null) 
+                if (_currentPlayer != null)
                 {
                     _currentPlayer.OnKilled += OnCurrentPlayerKilled;
                     _currentPlayer.OnLeveledUp += OnCurrentPlayerLeveledUp;
                     _currentPlayer.OnActionPerformed += OnCurrentPlayerActionPerformed;
                 }
-            } 
+            }
         }
         public Location currentLocation
         {
@@ -63,12 +64,12 @@ namespace Engine.ViewModels
             get { return _currentMonster; }
             set
             {
-                if (_currentMonster != null) 
+                if (_currentMonster != null)
                 {
                     _currentMonster.OnKilled -= OnCurrentMonsterKilled;
                     _currentMonster.OnActionPerformed -= OnCurrentMonsterActionPerformed;
                 }
-                
+
                 _currentMonster = value;
 
                 if (currentMonster != null)
@@ -85,12 +86,12 @@ namespace Engine.ViewModels
             }
         }
 
-        public Trader currentTrader 
+        public Trader currentTrader
         {
             get { return _currentTrader; }
-            set 
-            { 
-                _currentTrader = value; 
+            set
+            {
+                _currentTrader = value;
 
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(hasTrader));
@@ -114,13 +115,17 @@ namespace Engine.ViewModels
             {
             };
 
-            currentWorld = WorldFactory.CreateWorld();
-            currentLocation = currentWorld.LocationAt(0, -1);
+
 
             if (!currentPlayer.weapons.Any())
             {
                 currentPlayer.AddItemToInventory(ItemFactory.CreateGameItem(001));
             }
+
+            currentPlayer.AddItemToInventory(ItemFactory.CreateGameItem(101));
+
+            currentWorld = WorldFactory.CreateWorld();
+            currentLocation = currentWorld.LocationAt(0, -1);
         }
 
         public void MoveNorth()
@@ -160,7 +165,7 @@ namespace Engine.ViewModels
             foreach (Quest quest in currentLocation.quests)
             {
                 QuestStatus questToComplete = currentPlayer.quests.SingleOrDefault(q => q.quest.id == quest.id && !q.isCompleted);
-                
+
                 if (questToComplete != null)
                 {
                     if (currentPlayer.HasAllItems(quest.requiredItems))
@@ -184,7 +189,7 @@ namespace Engine.ViewModels
                             GameItem rewardItem = ItemFactory.CreateGameItem(itemQuantity.itemId);
                             RaiseMessage($"You receive a {rewardItem.itemName}");
                             currentPlayer.AddItemToInventory(rewardItem);
-                           
+
                         }
                         questToComplete.isCompleted = true;
                     }
@@ -243,7 +248,7 @@ namespace Engine.ViewModels
 
             currentPlayer.UseCurrentWeapon(currentMonster);
 
-            if (currentMonster.isDead) 
+            if (currentMonster.isDead)
             {
                 GetMonsterAtLocation();
             }
@@ -253,7 +258,12 @@ namespace Engine.ViewModels
             }
         }
 
-        private void OnCurrentPlayerKilled(object sender, System.EventArgs eventArgs) 
+        public void UseCurrentConsumable() 
+        {
+            currentPlayer.UseCurrentConsumable();
+        }
+
+        private void OnCurrentPlayerKilled(object sender, System.EventArgs eventArgs)
         {
             RaiseMessage("");
             RaiseMessage("You have been defeated!");
@@ -262,7 +272,7 @@ namespace Engine.ViewModels
             currentPlayer.FullHeal();
         }
 
-        private void OnCurrentMonsterKilled(object sender, System.EventArgs eventArgs) 
+        private void OnCurrentMonsterKilled(object sender, System.EventArgs eventArgs)
         {
             RaiseMessage("");
             RaiseMessage($"You have defeated the {currentMonster.name}!");
@@ -273,14 +283,14 @@ namespace Engine.ViewModels
             RaiseMessage($"You receive {currentMonster.gold} gold");
             currentPlayer.AddGold(currentMonster.gold);
 
-            foreach (GameItem item in currentMonster.inventory) 
+            foreach (GameItem item in currentMonster.inventory)
             {
                 RaiseMessage($"You recieve one {item.itemName}");
                 currentPlayer.AddItemToInventory(item);
             }
         }
 
-        private void OnCurrentPlayerLeveledUp(object sender, System.EventArgs eventArgs) 
+        private void OnCurrentPlayerLeveledUp(object sender, System.EventArgs eventArgs)
         {
             RaiseMessage($"You are now level {currentPlayer.level}!");
         }

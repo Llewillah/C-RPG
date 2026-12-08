@@ -163,7 +163,7 @@
                 <ColumnDefinition Width="255"/>
             </Grid.ColumnDefinitions>
 
-            <Grid Grid.Row="0" Grid.Column="0" Visibility="{Binding hasMonster, Converter={StaticResource BooleanToVisibility}}" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Grid Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
@@ -175,8 +175,11 @@
                     <ColumnDefinition Width="50"/>
                 </Grid.ColumnDefinitions>
 
-                <ComboBox Grid.Row="0" Grid.Column="0" ItemsSource="{Binding currentPlayer.weapons}"  SelectedItem="{Binding currentPlayer.currentWeapon}" DisplayMemberPath="itemName" SelectedValue="id"/>
-                <Button Grid.Row="0" Grid.Column="2" Content="Use" Click="OnClickUseWeapon"/>
+                <ComboBox Grid.Row="0" Grid.Column="0" Visibility="{Binding hasMonster, Converter={StaticResource BooleanToVisibility}}" ItemsSource="{Binding currentPlayer.weapons}"  SelectedItem="{Binding currentPlayer.currentWeapon}" DisplayMemberPath="itemName" SelectedValue="id"/>
+                <Button Grid.Row="0" Grid.Column="2" Visibility="{Binding hasMonster, Converter={StaticResource BooleanToVisibility}}" Content="Use" Click="OnClickUseWeapon"/>
+
+                <ComboBox Grid.Row="1" Grid.Column="0" Visibility="{Binding currentPlayer.hasConsumable, Converter={StaticResource BooleanToVisibility}}" ItemsSource="{Binding currentPlayer.consumables}"  SelectedItem="{Binding currentPlayer.currentConsumable}" DisplayMemberPath="itemName" SelectedValue="id"/>
+                <Button Grid.Row="1" Grid.Column="2" Visibility="{Binding currentPlayer.hasConsumable, Converter={StaticResource BooleanToVisibility}}" Content="Use" Click="OnClick_UseCurrentConsumable"/>
             </Grid>
 
             <Grid Grid.Row="0" Grid.Column="1">

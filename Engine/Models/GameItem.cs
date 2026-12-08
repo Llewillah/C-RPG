@@ -8,7 +8,8 @@ namespace Engine.Models
         public enum ItemType 
         { 
             Miscellaneous,
-            Weapon
+            Weapon,
+            Consumable
         }
 
         public ItemType type { get; }

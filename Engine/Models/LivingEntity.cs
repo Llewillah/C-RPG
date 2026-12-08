@@ -12,6 +12,7 @@ namespace Engine.Models
         private int _gold;
         private int _level;
         private GameItem _currentWeapon;
+        private GameItem _currentConsumable;
 
         public string name 
         {
@@ -81,11 +82,35 @@ namespace Engine.Models
                 OnPropertyChanged();
             }
         }
+
+        public GameItem currentConsumable 
+        {
+            get { return _currentConsumable; }
+            set 
+            {
+                if (_currentConsumable != null) 
+                {
+                    _currentConsumable.action.OnActionPerformed -= RaiseActionPerformedEvent;
+                }
+
+                _currentConsumable = value;
+
+                if (_currentConsumable != null)
+                {
+                    _currentConsumable.action.OnActionPerformed += RaiseActionPerformedEvent;
+                }
+
+                OnPropertyChanged();
+            }
+        }
         public ObservableCollection<GameItem> inventory { get;} = new ObservableCollection<GameItem>();
 
         public ObservableCollection<GroupedInventoryItem> groupedInventory { get;} = new ObservableCollection<GroupedInventoryItem>();
 
         public List<GameItem> weapons => inventory.Where(i => i.type == GameItem.ItemType.Weapon).ToList();
+
+        public List<GameItem> consumables => inventory.Where(i => i.type == GameItem.ItemType.Consumable).ToList();
+        public bool hasConsumable => consumables.Any();
 
         public bool isDead => currentHitPoints <= 0;
 
@@ -96,13 +121,19 @@ namespace Engine.Models
         {
             this.name = name;
             this.maximumHitPoints = maximumHitPoints;
-            this.currentHitPoints = maximumHitPoints;
+            currentHitPoints = maximumHitPoints;
             this.gold = gold;
             this.level = level;
         }
         public void UseCurrentWeapon(LivingEntity target) 
         {
             currentWeapon.PerformAction(this, target);
+        }
+
+        public void UseCurrentConsumable() 
+        {
+            currentConsumable.PerformAction(this, this);
+            RemoveItemFromInventory(currentConsumable);
         }
         public void TakeDamage(int damage) 
         {
@@ -164,6 +195,8 @@ namespace Engine.Models
             }
             
             OnPropertyChanged(nameof(weapons));
+            OnPropertyChanged(nameof(consumables));
+            OnPropertyChanged(nameof(hasConsumable));
         }
 
         public void RemoveItemFromInventory(GameItem item)
@@ -186,6 +219,8 @@ namespace Engine.Models
             }
 
             OnPropertyChanged(nameof(weapons));
+            OnPropertyChanged(nameof(consumables));
+            OnPropertyChanged(nameof(hasConsumable));
         }
 
         private void RaiseActionPerformedEvent(object sender, string result) 
