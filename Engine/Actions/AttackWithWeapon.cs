@@ -6,19 +6,16 @@ using System.Text;
 
 namespace Engine.Actions
 {
-    public class AttackWithWeapon : IAction
+    public class AttackWithWeapon : BaseAction, IAction
     {
-        private readonly GameItem _weapon;
         private readonly int _minDamage;
         private readonly int _maxDamage;
 
-        public event EventHandler<string> OnActionPerformed;
-
-        public AttackWithWeapon(GameItem weapon, int minDamage, int maxDamage)
+        public AttackWithWeapon(GameItem item, int minDamage, int maxDamage) : base(item)
         {
-            if (weapon.type != GameItem.ItemType.Weapon) 
+            if (item.type != GameItem.ItemType.Weapon) 
             {
-                throw new ArgumentException($"{weapon.itemName} is not a weapon");
+                throw new ArgumentException($"{item.itemName} is not a weapon");
             }
 
             if (minDamage < 0) 
@@ -31,7 +28,6 @@ namespace Engine.Actions
                 throw new ArgumentException($"maxDamage should not be below minDamage");
             }
 
-            _weapon = weapon;
             _minDamage = minDamage;
             _maxDamage = maxDamage;
         }
@@ -52,11 +48,6 @@ namespace Engine.Actions
                 ReportResult($"{actorName} hit {targetName} for {damage} damage.");
                 target.TakeDamage(damage);
             }
-        }
-
-        private void ReportResult(string result) 
-        {
-            OnActionPerformed?.Invoke(this, result);
         }
     }
 }
