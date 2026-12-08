@@ -26,6 +26,7 @@ namespace Engine.Models
         }
 
         public ObservableCollection<QuestStatus> quests { get;} = new ObservableCollection<QuestStatus>();
+        public ObservableCollection<Recipe> recipes { get; } = new ObservableCollection<Recipe>();
 
         #endregion
 
@@ -37,23 +38,18 @@ namespace Engine.Models
             this.experience = experience;
         }
 
-        public bool HasAllItems(List<ItemQuantity> items) 
-        {
-            foreach (ItemQuantity item in items)
-            {
-                if (inventory.Count(i => i.itemId == item.itemId) < item.quantity)
-                {
-                    return false;
-                }
-            }
-            return true;
-        }
-
         public void AddExperience(int experience) 
         {
             this.experience += experience;
         }
 
+        public void LearnRecipe(Recipe recipe) 
+        {
+            if (!recipes.Any(r => r.id == recipe.id)) 
+            {
+                recipes.Add(recipe);
+            }
+        }
         private void SetLevel() 
         {
             int originalLevel = level;

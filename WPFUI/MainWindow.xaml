@@ -147,6 +147,23 @@
                     </DataGrid>
                 </TabItem>
 
+                <TabItem Header="Recipes">
+                    <DataGrid ItemsSource="{Binding currentPlayer.recipes}" AutoGenerateColumns="False" HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Name"
+                                Binding="{Binding name}"
+                                Width="*"/>
+                            <DataGridTemplateColumn MinWidth="75">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Click="OnClick_Craft" Width="55" Content="Craft"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
+
             </TabControl>
             
         </Grid>

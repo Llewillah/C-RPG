@@ -123,6 +123,11 @@ namespace Engine.ViewModels
             }
 
             currentPlayer.AddItemToInventory(ItemFactory.CreateGameItem(101));
+            currentPlayer.AddItemToInventory(ItemFactory.CreateGameItem(151));
+            currentPlayer.AddItemToInventory(ItemFactory.CreateGameItem(152));
+            currentPlayer.AddItemToInventory(ItemFactory.CreateGameItem(153));
+
+            currentPlayer.LearnRecipe(RecipeFactory.RecipeById(1));
 
             currentWorld = WorldFactory.CreateWorld();
             currentLocation = currentWorld.LocationAt(0, -1);
@@ -170,13 +175,7 @@ namespace Engine.ViewModels
                 {
                     if (currentPlayer.HasAllItems(quest.requiredItems))
                     {
-                        foreach (ItemQuantity itemQuantity in quest.requiredItems)
-                        {
-                            for (int i = 0; i < itemQuantity.quantity; i++)
-                            {
-                                currentPlayer.RemoveItemFromInventory(currentPlayer.inventory.First(item => item.itemId == itemQuantity.itemId));
-                            }
-                        }
+                        currentPlayer.RemoveItemsFromInventory(quest.requiredItems);
 
                         RaiseMessage("");
                         RaiseMessage($"You have completed the '{quest.name}' quest!");
@@ -261,6 +260,33 @@ namespace Engine.ViewModels
         public void UseCurrentConsumable() 
         {
             currentPlayer.UseCurrentConsumable();
+        }
+
+        public void CraftItem(Recipe recipe) 
+        {
+            if (currentPlayer.HasAllItems(recipe.ingredients))
+            {
+                currentPlayer.RemoveItemsFromInventory(recipe.ingredients);
+
+                foreach (ItemQuantity itemQuantity in recipe.output) 
+                {
+                    for (int i = 0; i < itemQuantity.quantity; i++) 
+                    {
+                        GameItem outputItem = ItemFactory.CreateGameItem(itemQuantity.itemId);
+                        currentPlayer.AddItemToInventory(outputItem);
+                        RaiseMessage($"You crafted 1 {outputItem.itemName}"); 
+                    }
+                }
+            }
+            else 
+            {
+                RaiseMessage("You do not have the required ingredients");
+
+                foreach (ItemQuantity itemQuantity in recipe.ingredients) 
+                {
+                    RaiseMessage($"{itemQuantity.quantity} {ItemFactory.GetItemNameFromId(itemQuantity.itemId)}");
+                }
+            }
         }
 
         private void OnCurrentPlayerKilled(object sender, System.EventArgs eventArgs)

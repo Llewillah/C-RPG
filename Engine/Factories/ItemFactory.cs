@@ -11,7 +11,7 @@ namespace Engine.Factories
         private static readonly List<GameItem> _basicItems = _basicItems = new List<GameItem>();
 
 
-        // 000 - 100 Player weapons, 101 - 200 Consumable, 801 - 900 Monster weapons, 901 - Quest items / loot drops
+        // 000 - 100 Player weapons, 101 - 150 Consumable, 151 - 200 Ingredients, 801 - 900 Monster weapons, 901 - Quest items / loot drops
         static ItemFactory()
         {
             //weapons
@@ -24,6 +24,11 @@ namespace Engine.Factories
 
             // Consumable
             BuildHealingItem(101, "Leftovers", 5, 2);
+
+            //Ingredients
+            BuildMiscellaneousItem(151, "Oats", 1);
+            BuildMiscellaneousItem(152, "Honey", 2);
+            BuildMiscellaneousItem(153, "Raisin", 2);
 
             //monster drops
             BuildMiscellaneousItem(901, "Snake Fang", 1);
@@ -59,6 +64,11 @@ namespace Engine.Factories
             item.action = new Heal(item, heal);
             _basicItems.Add(item);
             
+        }
+
+        public static string GetItemNameFromId(int id)
+        {
+            return _basicItems.FirstOrDefault(i => i.itemId == id)?.itemName ?? "";
         }
     }
 }

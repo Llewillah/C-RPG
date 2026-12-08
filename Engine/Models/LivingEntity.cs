@@ -223,6 +223,29 @@ namespace Engine.Models
             OnPropertyChanged(nameof(hasConsumable));
         }
 
+        public void RemoveItemsFromInventory(List<ItemQuantity> itemQuantities) 
+        {
+            foreach (ItemQuantity itemQuantity in itemQuantities) 
+            {
+                for (int i = 0; i < itemQuantity.quantity; i++) 
+                {
+                    RemoveItemFromInventory(inventory.First(item => item.itemId == itemQuantity.itemId));
+                }
+            }
+        }
+
+        public bool HasAllItems(List<ItemQuantity> items)
+        {
+            foreach (ItemQuantity item in items)
+            {
+                if (inventory.Count(i => i.itemId == item.itemId) < item.quantity)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
         private void RaiseActionPerformedEvent(object sender, string result) 
         {
             OnActionPerformed?.Invoke(this, result);
