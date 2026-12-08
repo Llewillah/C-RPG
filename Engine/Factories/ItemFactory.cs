@@ -10,11 +10,17 @@ namespace Engine.Factories
     {
         private static readonly List<GameItem> _basicItems = _basicItems = new List<GameItem>();
 
+
+        // 000 - Player weapons, 800 - Monster weapons, 900 - Quest items / loot drops
         static ItemFactory()
         {
             //weapons
             BuildWeaponItem(001, "Rusty Sword", 5, 1, 3);
             BuildWeaponItem(002, "Iron Dagger", 10, 2, 5);
+
+            BuildWeaponItem(801, "Snake Fangs", 0, 0, 2);
+            BuildWeaponItem(802, "Rat Claws", 0, 0, 2);
+            BuildWeaponItem(803, "Spider Fangs", 0, 0, 4);
 
             //monster drops
             BuildMiscellaneousItem(901, "Snake Fang", 1);

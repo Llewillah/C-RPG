@@ -40,13 +40,16 @@ namespace Engine.Actions
         {
             int damage = RandomNumberGenerator.NumberBetween(_minDamage, _maxDamage);
 
+            string actorName = (actor is Player) ? "You" : $"The {actor.name}";
+            string targetName = (target is Player) ? "you" : $"the {target.name}";
+
             if (damage == 0)
             {
-                ReportResult($"{actor.name} missed the {target.name}!");
+                ReportResult($"{actorName} missed {targetName}!");
             }
             else
             {
-                ReportResult($"{actor.name} hit the {target.name} for {damage} points.");
+                ReportResult($"{actorName} hit {targetName} for {damage} damage.");
                 target.TakeDamage(damage);
             }
         }

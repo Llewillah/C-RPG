@@ -12,27 +12,28 @@ namespace Engine.Factories
             switch (id)
             {
                 case 1:
-                    Monster snake = new Monster("Snake", "Snake.png", 1, 2, 4, 5, 1);
+                    Monster snake = new Monster("Snake", "Snake.png", 4, 5, 1);
 
+                    snake.currentWeapon = ItemFactory.CreateGameItem(801);
                     AddItem(snake, 901, 25);
                     AddItem(snake, 902, 75);
                     return snake;
                 case 2:
-                    Monster rat = new Monster("Rat", "Rat.png", 1, 2, 5, 5, 1);
-
+                    Monster rat = new Monster("Rat", "Rat.png", 5, 5, 1);
+                    rat.currentWeapon = ItemFactory.CreateGameItem(802);
                     AddItem(rat, 903, 25);
                     AddItem(rat, 904, 75);
 
                     return rat;
                 case 3:
-                    Monster spider = new Monster("Giant Spider", "GiantSpider.png", 1, 4, 10, 10, 3);
-
+                    Monster spider = new Monster("Giant Spider", "GiantSpider.png", 10, 10, 3);
+                    spider.currentWeapon = ItemFactory.CreateGameItem(803);
                     AddItem(spider, 905, 25);
                     AddItem(spider, 906, 75);
 
                     return spider;
                 default:
-                    throw new ArgumentException(string.Format("MonsterType '{0}' does not exist", id));
+                    throw new ArgumentException(string.Format($"MonsterType '{id}' does not exist"));
             }
         }
 

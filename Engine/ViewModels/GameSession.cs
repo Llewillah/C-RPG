@@ -66,6 +66,7 @@ namespace Engine.ViewModels
                 if (_currentMonster != null) 
                 {
                     _currentMonster.OnKilled -= OnCurrentMonsterKilled;
+                    _currentMonster.OnActionPerformed -= OnCurrentMonsterActionPerformed;
                 }
                 
                 _currentMonster = value;
@@ -73,6 +74,7 @@ namespace Engine.ViewModels
                 if (currentMonster != null)
                 {
                     _currentMonster.OnKilled += OnCurrentMonsterKilled;
+                    _currentMonster.OnActionPerformed += OnCurrentMonsterActionPerformed;
 
                     RaiseMessage("");
                     RaiseMessage($"You see a {currentMonster.name} here!");
@@ -247,18 +249,7 @@ namespace Engine.ViewModels
             }
             else
             {
-                int damageToPlayer = RandomNumberGenerator.NumberBetween(currentMonster.minDamage, currentMonster.maxDamage);
-
-                if (damageToPlayer == 0)
-                {
-                    RaiseMessage($"The {currentMonster.name} missed you!");
-                }
-                else
-                {
-                    RaiseMessage($"The {currentMonster.name} hit you for {damageToPlayer} points.");
-                    currentPlayer.TakeDamage(damageToPlayer);
-
-                }
+                currentMonster.UseCurrentWeapon(currentPlayer);
             }
         }
 
@@ -295,6 +286,11 @@ namespace Engine.ViewModels
         }
 
         private void OnCurrentPlayerActionPerformed(object sender, string result)
+        {
+            RaiseMessage(result);
+        }
+
+        public void OnCurrentMonsterActionPerformed(object sender, string result)
         {
             RaiseMessage(result);
         }
