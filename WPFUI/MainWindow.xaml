@@ -8,7 +8,8 @@
         d:DataContext="{d:DesignInstance viewModels:GameSession}"
         mc:Ignorable="d"
         FontSize="11pt"
-        Title="Game" Height="768" Width="1024">
+        Title="Game" Height="768" Width="1024"
+        KeyDown="MainWindow_OnKeyDown">
 
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BooleanToVisibility"/>
@@ -125,33 +126,33 @@
         <!-- Inventory -->
         <Grid Grid.Row="2" Grid.Column="0" Background="Tomato">
 
-            <TabControl>
-                <TabItem Header="Inventory">
+            <TabControl x:Name="PlayerDataTabControl">
+                <TabItem Header="Inventory" x:Name="inventoryTabItem">
                     <DataGrid ItemsSource="{Binding currentPlayer.groupedInventory}" AutoGenerateColumns="False" HeadersVisibility="Column">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Name" Binding="{Binding item.itemName}" Width="*" />
-                            <DataGridTextColumn Header="Price" Binding="{Binding item.price}" Width="Auto" />
-                            <DataGridTextColumn Header="Quantity" Binding="{Binding quantity}" Width="Auto" />
+                            <DataGridTextColumn Header="Name" Binding="{Binding item.itemName, Mode=OneWay}" Width="*" />
+                            <DataGridTextColumn Header="Price" Binding="{Binding item.price, Mode=OneWay}" Width="Auto" />
+                            <DataGridTextColumn Header="Quantity" Binding="{Binding quantity, Mode=OneWay}" Width="Auto" />
                         </DataGrid.Columns>
                     </DataGrid>    
                 </TabItem>
 
 
 
-                <TabItem Header="Quests">
+                <TabItem Header="Quests" x:Name="questTabItem">
                     <DataGrid ItemsSource="{Binding currentPlayer.quests}" AutoGenerateColumns="False" HeadersVisibility="Column">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Name" Binding="{Binding quest.name}" Width="*" />
-                            <DataGridTextColumn Header="Completed" Binding="{Binding isCompleted}" Width="Auto" />
+                            <DataGridTextColumn Header="Name" Binding="{Binding quest.name, Mode=OneWay}" Width="*" />
+                            <DataGridTextColumn Header="Completed" Binding="{Binding isCompleted, Mode=OneWay}" Width="Auto" />
                         </DataGrid.Columns>
                     </DataGrid>
                 </TabItem>
 
-                <TabItem Header="Recipes">
+                <TabItem Header="Recipes" x:Name="recipeTabItem">
                     <DataGrid ItemsSource="{Binding currentPlayer.recipes}" AutoGenerateColumns="False" HeadersVisibility="Column">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Name"
-                                Binding="{Binding name}"
+                                Binding="{Binding name, Mode=OneWay}"
                                 Width="*"/>
                             <DataGridTemplateColumn MinWidth="75">
                                 <DataGridTemplateColumn.CellTemplate>

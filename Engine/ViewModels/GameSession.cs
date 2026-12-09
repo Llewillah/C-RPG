@@ -257,8 +257,13 @@ namespace Engine.ViewModels
             }
         }
 
-        public void UseCurrentConsumable() 
+        public void UseCurrentConsumable()
         {
+            if (currentPlayer.currentConsumable == null) 
+            {
+                RaiseMessage("You have no consumable to use!");
+                return;
+            }
             currentPlayer.UseCurrentConsumable();
         }
 
