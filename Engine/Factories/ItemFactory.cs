@@ -6,6 +6,7 @@ using Engine.Models;
 using System.IO;
 using System.Xml;
 using System.Linq.Expressions;
+using Engine.Shared;
 
 namespace Engine.Factories
 {
@@ -44,15 +45,15 @@ namespace Engine.Factories
             {
                 GameItem.ItemType itemType = DetermineItemType(node.Name);
 
-                GameItem newItem = new GameItem(itemType, GetXmlAttributeAsInt(node, "id"),  GetXmlAttributeAsString(node, "name"), GetXmlAttributeAsInt(node, "price"),
+                GameItem newItem = new GameItem(itemType, node.AttributeAsInt("id"),  node.AttributeAsString("name"), node.AttributeAsInt("price"),
                     itemType == GameItem.ItemType.Weapon);
 
                 if (itemType == GameItem.ItemType.Weapon)
                 {
-                    newItem.action = new AttackWithWeapon(newItem, GetXmlAttributeAsInt(node, "minDamage"), GetXmlAttributeAsInt(node, "maxDamage"));
+                    newItem.action = new AttackWithWeapon(newItem, node.AttributeAsInt("minDamage"), node.AttributeAsInt("maxDamage"));
                 } else if (itemType == GameItem.ItemType.Consumable) 
                 {
-                    newItem.action = new Heal(newItem, GetXmlAttributeAsInt(node, "heal"));
+                    newItem.action = new Heal(newItem, node.AttributeAsInt("heal"));
                 }
 
                 _basicItems.Add(newItem);
@@ -80,28 +81,6 @@ namespace Engine.Factories
         public static string GetItemNameFromId(int id)
         {
             return _basicItems.FirstOrDefault(i => i.itemId == id)?.itemName ?? "";
-        }
-
-        private static int GetXmlAttributeAsInt(XmlNode node, string attributeName)
-        {
-            return Convert.ToInt32(GetXmlAttribute(node, attributeName));
-        }
-
-        private static string GetXmlAttributeAsString(XmlNode node, string attributeName)
-        {
-            return GetXmlAttribute(node, attributeName);
-        }
-
-        private static string GetXmlAttribute(XmlNode node, string attributeName)
-        {
-            XmlAttribute attribute = node.Attributes?[attributeName];
-
-            if (attribute == null)
-            {
-                throw new ArgumentException($"The attribute '{attributeName}' does not exist");
-            }
-
-            return attribute.Value;
         }
     }
 }
