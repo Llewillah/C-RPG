@@ -1,23 +1,58 @@
-﻿using System;
+﻿using Engine.Models;
+using Engine.Shared;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using Engine.Models;
+using System.Xml;
 
 namespace Engine.Factories
 {
     static class QuestFactory
     {
+        private const string GAME_DATA_FILENAME = ".\\GameData\\Quests.xml";
         private static readonly List<Quest> _quests = new List<Quest>();
 
         static QuestFactory() 
-        { 
-            List<ItemQuantity> itemsRequired = new List<ItemQuantity>();
-            List<ItemQuantity> itemsRewarded = new List<ItemQuantity>();
+        {
+            if (File.Exists(GAME_DATA_FILENAME))
+            {
+                XmlDocument data = new XmlDocument();
+                data.LoadXml(File.ReadAllText(GAME_DATA_FILENAME));
 
-            itemsRequired.Add(new ItemQuantity(901, 5)); //5 snake fang
-            itemsRewarded.Add(new ItemQuantity(002, 1)); //1 Iron Dagger
+                LoadQuestsFromNodes(data.SelectNodes("/Quests/Quest"));
+            }
+            else
+            {
+                throw new FileNotFoundException($"Missing data file {GAME_DATA_FILENAME}");
+            }
+        }
 
-            _quests.Add(new Quest(1, "Clear the herb garden", "Defeat snakes in the herb garden.", itemsRequired, itemsRewarded, 25, 10));
+        private static void LoadQuestsFromNodes(XmlNodeList nodes) 
+        {
+            if (nodes == null)
+            {
+                return;
+            }
+
+            foreach (XmlNode node in nodes) 
+            {
+                List<ItemQuantity> itemsToComplete = new List<ItemQuantity>();
+                List<ItemQuantity> itemRewards = new List<ItemQuantity>();
+
+                foreach (XmlNode itemNode in node.SelectNodes("./ItemsToComplete/Item")) 
+                {
+                    itemsToComplete.Add(new ItemQuantity(itemNode.AttributeAsInt("id"), itemNode.AttributeAsInt("quantity")));
+                }
+
+                foreach (XmlNode itemNode in node.SelectNodes("./RewardItems/Item"))
+                {
+                    itemRewards.Add(new ItemQuantity(itemNode.AttributeAsInt("id"), itemNode.AttributeAsInt("quantity")));
+                }
+
+                _quests.Add(new Quest(node.AttributeAsInt("id"), node.SelectSingleNode("./Name")?.InnerText ?? "", node.SelectSingleNode("./Description")?.InnerText ?? "",
+                    itemsToComplete, itemRewards, node.AttributeAsInt("rewardExperience"), node.AttributeAsInt("rewardGold")));
+
+            }
         }
 
         internal static Quest GetQuest(int id) 

@@ -1,64 +1,90 @@
-﻿using System;
+﻿using Engine.Models;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using Engine.Models;
+using System.Xml;
+using Engine.Shared;
 
 namespace Engine.Factories
 {
     internal static class WorldFactory
     {
+        private const string GAME_DATA_FILENAME = ".\\GameData\\Locations.xml";
         internal static World CreateWorld() 
         {
             World world = new World();
 
-            world.AddLocation(-2, -1, "Farmer's Field",
-                "There are rows of corn growing here, with giant rats hiding between them.",
-                "FarmFields.png");
+            if (File.Exists(GAME_DATA_FILENAME))
+            {
+                XmlDocument data = new XmlDocument();
+                data.LoadXml(File.ReadAllText(GAME_DATA_FILENAME));
 
-            world.LocationAt(-2, -1).AddMonster(2, 100);
+                string rootImagePath = data.SelectSingleNode("/Locations").AttributeAsString("rootImagePath");
+                LoadLocationFromNodes(world, rootImagePath, data.SelectNodes("/Locations/Location"));
 
-            world.AddLocation(-1, -1, "Farmer's House",
-                "This is the house of your neighbor, Farmer Ted.",
-                "Farmhouse.png");
-            world.LocationAt(-1, -1).traderHere = TraderFactory.GetTraderByName("Farmer");
-
-            world.AddLocation(0, -1, "Home",
-                "This is your home",
-                "Home.png");
-
-            world.AddLocation(-1, 0, "Trading Shop",
-                "The shop of Susan, the trader.",
-                "Trader.png");
-            world.LocationAt(-1, 0).traderHere = TraderFactory.GetTraderByName("Susan");
-
-            world.AddLocation(0, 0, "Town square",
-                "You see a fountain here.",
-                "TownSquare.png");
-
-            world.AddLocation(1, 0, "Town Gate",
-                "There is a gate here, protecting the town from giant spiders.",
-                "TownGate.png");
-
-            world.AddLocation(2, 0, "Spider Forest",
-                "The trees in this forest are covered with spider webs.",
-                "SpiderForest.png");
-
-            world.LocationAt(2, 0).AddMonster(3, 100);
-
-            world.AddLocation(0, 1, "Herbalist's hut",
-                "You see a small hut, with plants drying from the roof.",
-                "HerbalistsHut.png");
-
-            world.LocationAt(0, 1).quests.Add(QuestFactory.GetQuest(1));
-            world.LocationAt(0, 1).traderHere = TraderFactory.GetTraderByName("Herbalist");
-
-            world.AddLocation(0, 2, "Herbalist's garden",
-                "There are many plants here, with snakes hiding behind them.",
-                "HerbalistsGarden.png");
-
-            world.LocationAt(0, 2).AddMonster(1, 100);
+            }
+            else
+            {
+                throw new FileNotFoundException($"Missing data file {GAME_DATA_FILENAME}");
+            }
 
             return world;
+        }
+
+        private static void LoadLocationFromNodes(World world, string rootImagePath, XmlNodeList nodes) 
+        {
+            if (nodes == null) 
+            {
+                return;
+            }
+
+            foreach(XmlNode node in nodes)
+            {
+                Location location = new Location(node.AttributeAsInt("X"), node.AttributeAsInt("Y"), node.AttributeAsString("name"),
+                    node.SelectSingleNode("./Description")?.InnerText ?? "", $".{rootImagePath}{node.AttributeAsString("imageName")}");
+
+                AddMonsters(location, node.SelectNodes("./Monsters/Monster"));
+                AddQuests(location, node.SelectNodes("./Quests/Quest"));
+                AddTrader(location, node.SelectSingleNode("./Trader"));
+
+                world.AddLocation(location);
+            }
+        }
+
+        private static void AddMonsters(Location location, XmlNodeList monsters) 
+        {
+            if (monsters == null) 
+            {
+                return;
+            }
+
+            foreach (XmlNode node in monsters) 
+            {
+                location.AddMonster(node.AttributeAsInt("id"), node.AttributeAsInt("percent"));
+            }
+        }
+
+        private static void AddQuests(Location location, XmlNodeList quests)
+        {
+            if (quests == null)
+            {
+                return;
+            }
+
+            foreach (XmlNode node in quests)
+            {
+                location.quests.Add(QuestFactory.GetQuest(node.AttributeAsInt("id")));
+            }
+        }
+
+        private static void AddTrader(Location location, XmlNode trader)
+        {
+            if (trader == null)
+            {
+                return;
+            }
+
+            location.traderHere = TraderFactory.GetTraderById(trader.AttributeAsInt("id"));
         }
     }
 }

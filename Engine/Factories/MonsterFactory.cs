@@ -1,48 +1,62 @@
 ﻿using Engine.Models;
+using Engine.Shared;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Xml;
 
 namespace Engine.Factories
 {
     public static class MonsterFactory
     {
-        public static Monster GetMonster(int id)
+        private const string GAME_DATA_FILENAME = ".\\GameData\\Monsters.xml";
+        private static readonly List<Monster> _baseMonsters = new List<Monster>();
+
+        static MonsterFactory() 
         {
-            switch (id)
+            if (File.Exists(GAME_DATA_FILENAME))
             {
-                case 1:
-                    Monster snake = new Monster("Snake", "Snake.png", 4, 5, 1);
+                XmlDocument data = new XmlDocument();
+                data.LoadXml(File.ReadAllText(GAME_DATA_FILENAME));
 
-                    snake.currentWeapon = ItemFactory.CreateGameItem(801);
-                    AddItem(snake, 901, 25);
-                    AddItem(snake, 902, 75);
-                    return snake;
-                case 2:
-                    Monster rat = new Monster("Rat", "Rat.png", 5, 5, 1);
-                    rat.currentWeapon = ItemFactory.CreateGameItem(802);
-                    AddItem(rat, 903, 25);
-                    AddItem(rat, 904, 75);
+                string rootImagePath = data.SelectSingleNode("/Monsters").AttributeAsString("rootImagePath");
 
-                    return rat;
-                case 3:
-                    Monster spider = new Monster("Giant Spider", "GiantSpider.png", 10, 10, 3);
-                    spider.currentWeapon = ItemFactory.CreateGameItem(803);
-                    AddItem(spider, 905, 25);
-                    AddItem(spider, 906, 75);
-
-                    return spider;
-                default:
-                    throw new ArgumentException(string.Format($"MonsterType '{id}' does not exist"));
+                LoadMonstersFromNodes(data.SelectNodes("/Monsters/Monster"), rootImagePath);
+            }
+            else
+            {
+                throw new FileNotFoundException($"Missing data file {GAME_DATA_FILENAME}");
             }
         }
 
-        private static void AddItem(Monster mon, int id, int percentage) 
+        private static void LoadMonstersFromNodes(XmlNodeList nodes, string rootImagePath) 
         {
-            if (RandomNumberGenerator.NumberBetween(1, 100) <= percentage) 
-            { 
-                mon.AddItemToInventory(ItemFactory.CreateGameItem(id));
+            if (nodes == null)
+            {
+                return;
             }
+
+            foreach (XmlNode node in nodes) 
+            {
+                Monster monster = new Monster(node.AttributeAsInt("id"), node.AttributeAsString("name"), $".{rootImagePath}{node.AttributeAsString("imageName")}",
+                    node.AttributeAsInt("maxHitPoints"), ItemFactory.CreateGameItem(node.AttributeAsInt("weaponId")),node.AttributeAsInt("rewardXp"), node.AttributeAsInt("gold"));
+
+                XmlNodeList lootItemNodes = node.SelectNodes("./LootItems/LootItem");
+                if (lootItemNodes != null) 
+                {
+                    foreach (XmlNode itemNode in lootItemNodes) 
+                    {
+                        monster.AddItemToLootTable(itemNode.AttributeAsInt("id"), itemNode.AttributeAsInt("percentage"));
+                    }
+                }
+
+                _baseMonsters.Add(monster);
+            }
+        }
+        
+        public static Monster GetMonster(int id)
+        {
+            return _baseMonsters.FirstOrDefault(m => m.id == id)?.GetNewInstance();
         }
     }
 }

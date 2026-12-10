@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Monsters rootImagePath="/Images/Monsters/">
+	<Monster id="1" name="Snake" maxHitPoints="4" weaponId="801" rewardXp="5" gold="1" imageName="Snake.png">
+		<LootItems>
+			<LootItem id="901" percentage="25"/>
+			<LootItem id="902" percentage="75"/>
+		</LootItems>
+	</Monster>
+
+	<Monster id="2" name="Rat" maxHitPoints="5" weaponId="802" rewardXp="5" gold="1" imageName="Rat.png">
+		<LootItems>
+			<LootItem id="903" percentage="25"/>
+			<LootItem id="904" percentage="75"/>
+		</LootItems>
+	</Monster>
+
+	<Monster id="3" name="Giant Spider" maxHitPoints="10" weaponId="803" rewardXp="10" gold="3" imageName="GiantSpider.png">
+		<LootItems>
+			<LootItem id="905" percentage="25"/>
+			<LootItem id="906" percentage="75"/>
+		</LootItems>
+	</Monster>
+</Monsters>

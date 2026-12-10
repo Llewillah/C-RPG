@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Recipes>
+	<Recipe id="1">
+		<Name><![CDATA[Granola bar]]></Name>
+		<Ingredients>
+			<Item id="151" quantity="1"/>
+			<Item id="152" quantity="1"/>
+			<Item id="153" quantity="1"/>
+		</Ingredients>
+		<OutputItems>
+			<Item id="101" quantity="1"/>
+		</OutputItems>
+	</Recipe>
+</Recipes>

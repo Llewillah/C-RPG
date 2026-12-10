@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Traders>
+	<Trader id="1">
+		<Name><![CDATA[Trader]]></Name>
+		<InventoryItems>
+			<Item id="001" quantity="1"/>
+		</InventoryItems>
+	</Trader>
+	<Trader id="2">
+		<Name><![CDATA[Farmer]]></Name>
+		<InventoryItems>
+			<Item id="001" quantity="1"/>
+		</InventoryItems>
+	</Trader>
+	<Trader id="3">
+		<Name><![CDATA[Herbalist]]></Name>
+		<InventoryItems>
+			<Item id="001" quantity="1"/>
+		</InventoryItems>
+	</Trader>
+</Traders>

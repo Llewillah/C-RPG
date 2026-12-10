@@ -10,9 +10,9 @@ namespace Engine.Models
     {
         private List<Location> _locations = new List<Location>();
 
-        internal void AddLocation(int xPos, int yPos, string name, string description, string imageName)
+        internal void AddLocation(Location location)
         {
-            _locations.Add(new Location(xPos, yPos, name, name, $"/Engine;component/Images/Locations/{imageName}"));
+            _locations.Add(location);
         }
 
         public Location LocationAt(int xPos, int yPos)

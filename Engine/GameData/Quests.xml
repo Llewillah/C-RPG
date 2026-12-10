@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Quests>
+	<Quest id="1" rewardExperience="25" rewardGold="10">
+		<Name><![CDATA[Clear the herb garden]]></Name>
+		<Description><![CDATA[Defeat the snakes in the Herbalist's garden.]]></Description>
+		<ItemsToComplete>
+			<Item id="901" quantity="5"/>
+		</ItemsToComplete>
+		<RewardItems>
+			<Item id="002" quantity="1"/>
+		</RewardItems>
+	</Quest>
+</Quests>

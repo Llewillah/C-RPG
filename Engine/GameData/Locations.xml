@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8" ?> 
+<Locations rootImagePath="/Images/Locations/">
+	<Location X="-2" Y="-1" name="Farmer's Field" imageName="FarmFields.png">
+		<Description><![CDATA[There are rows of corn here, with giant rats hiding between them.]]></Description>
+		<Monsters>
+			<Monster id="2" percent="100"/>
+		</Monsters>
+	</Location>
+	<Location X="-1" Y="-1" name="Farmer's House" imageName="Farmhouse.png">
+		<Description><![CDATA[This is the house of your neighbor, the Farmer.]]></Description>
+		<Trader id="2"/>
+	</Location>
+	<Location X="0" Y="-1" name="Home" imageName="Home.png">
+		<Description><![CDATA[This is your home.]]></Description>
+	</Location>
+	<Location X="-1" Y="0" name="Trading Shop" imageName="Trader.png">
+		<Description><![CDATA[The shop of the trader.]]></Description>
+		<Trader id="1"/>
+	</Location>
+	<Location X="0" Y="0" name="Town Square" imageName="TownSquare.png">
+		<Description><![CDATA[You see a fountain here.]]></Description>
+	</Location>
+	<Location X="1" Y="0" name="Town Gate" imageName="TownGate.png">
+		<Description><![CDATA[There is a gate here, protecting the town from giant spiders.]]></Description>
+	</Location>
+	<Location X="2" Y="0" name="Spider Forest" imageName="SpiderForest.png">
+		<Description><![CDATA[The trees in this forest are covered with spider webs.]]></Description>
+		<Monsters>
+			<Monster id="3" percent="100"/>
+		</Monsters>
+	</Location>
+	<Location X="0" Y="1" name="Herbalist's Hut" imageName="HerbalistsHut.png">
+		<Description><![CDATA[You see a small hut, with plants drying from the roof.]]></Description>
+		<Quests>
+			<Quest id="1"/>
+		</Quests>
+		<Trader id="3"/>
+	</Location>
+	<Location X="0" Y="2" name="Herbalist's Garden" imageName="HerbalistsGarden.png">
+		<Description><![CDATA[There are many plants here, with snakes hiding behind them.]]></Description>
+		<Monsters>
+			<Monster id="1" percent="100"/>
+		</Monsters>
+	</Location>
+</Locations>
