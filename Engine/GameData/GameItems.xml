@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?> 
+<GameItems>
+	<Weapons>
+		<!--Player Weapons-->
+		<Weapon id ="001" name="Rusty Dagger" price="5" minDamage="1" maxDamage="3"/>
+		<Weapon id ="002" name="Iron Dagger" price="10" minDamage="2" maxDamage="5"/>
+
+		<!--Monster Weapons-->
+		<Weapon id ="801" name="Snake Fangs" price="0" minDamage="0" maxDamage="2"/>
+		<Weapon id ="802" name="Rat Claws" price="0" minDamage="0" maxDamage="2"/>
+		<Weapon id ="803" name="Spider Fangs" price="0" minDamage="0" maxDamage="4"/>
+	</Weapons>
+	
+	<HealingItems>
+		<HealingItem id ="101" name="Granola bar" price="0" heal="2"/>
+	</HealingItems>
+	<MiscellaneousItems>
+		<!--Ingredients-->
+		<MiscellaneousItem id ="151" name="Oats" price="1"/>
+		<MiscellaneousItem id ="152" name="Honey" price="2"/>
+		<MiscellaneousItem id ="153" name="Raisin" price="2"/>
+
+
+		<!--Monster Drop-->
+		<MiscellaneousItem id ="901" name="Snake Fang" price="1"/>
+		<MiscellaneousItem id ="902" name="Snake Skin" price="2"/>
+
+		<MiscellaneousItem id ="903" name="Rat Tail" price="1"/>
+		<MiscellaneousItem id ="904" name="Rat Fur" price="2"/>
+
+		<MiscellaneousItem id ="905" name="Spider Fang" price="1"/>
+		<MiscellaneousItem id ="906" name="Spider Silk" price="2"/>
+	</MiscellaneousItems>
+</GameItems>

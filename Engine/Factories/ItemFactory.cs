@@ -3,40 +3,73 @@ using System.Collections.Generic;
 using System.Text;
 using Engine.Actions;
 using Engine.Models;
+using System.IO;
+using System.Xml;
+using System.Linq.Expressions;
 
 namespace Engine.Factories
 {
     public static class ItemFactory
     {
+        private const string GAME_DATA_FILENAME = ".\\GameData\\GameItems.xml";
         private static readonly List<GameItem> _basicItems = _basicItems = new List<GameItem>();
 
 
         // 000 - 100 Player weapons, 101 - 150 Consumable, 151 - 200 Ingredients, 801 - 900 Monster weapons, 901 - Quest items / loot drops
         static ItemFactory()
         {
-            //weapons
-            BuildWeaponItem(001, "Rusty Sword", 5, 1, 3);
-            BuildWeaponItem(002, "Iron Dagger", 10, 2, 5);
+            if (File.Exists(GAME_DATA_FILENAME))
+            {
+                XmlDocument data = new XmlDocument();
+                data.LoadXml(File.ReadAllText(GAME_DATA_FILENAME));
 
-            BuildWeaponItem(801, "Snake Fangs", 0, 0, 2);
-            BuildWeaponItem(802, "Rat Claws", 0, 0, 2);
-            BuildWeaponItem(803, "Spider Fangs", 0, 0, 4);
+                LoadItemsFromNodes(data.SelectNodes("/GameItems/Weapons/Weapon"));
+                LoadItemsFromNodes(data.SelectNodes("/GameItems/HealingItems/HealingItem"));
+                LoadItemsFromNodes(data.SelectNodes("/GameItems/MiscellaneousItems/MiscellaneousItem"));
 
-            // Consumable
-            BuildHealingItem(101, "Leftovers", 5, 2);
+            } else 
+            {
+                throw new FileNotFoundException($"Missing data file {GAME_DATA_FILENAME}");
+            }
+        }
 
-            //Ingredients
-            BuildMiscellaneousItem(151, "Oats", 1);
-            BuildMiscellaneousItem(152, "Honey", 2);
-            BuildMiscellaneousItem(153, "Raisin", 2);
+        private static void LoadItemsFromNodes(XmlNodeList nodes) 
+        {
+            if (nodes == null) 
+            {
+                return;
+            }
 
-            //monster drops
-            BuildMiscellaneousItem(901, "Snake Fang", 1);
-            BuildMiscellaneousItem(902, "Snake Skin", 2);
-            BuildMiscellaneousItem(903, "Rat Tail", 1);
-            BuildMiscellaneousItem(904, "Rat Fur", 2);
-            BuildMiscellaneousItem(905, "Spider Fang", 1);
-            BuildMiscellaneousItem(906, "Spider Silk", 2);
+            foreach(XmlNode node in nodes)
+            {
+                GameItem.ItemType itemType = DetermineItemType(node.Name);
+
+                GameItem newItem = new GameItem(itemType, GetXmlAttributeAsInt(node, "id"),  GetXmlAttributeAsString(node, "name"), GetXmlAttributeAsInt(node, "price"),
+                    itemType == GameItem.ItemType.Weapon);
+
+                if (itemType == GameItem.ItemType.Weapon)
+                {
+                    newItem.action = new AttackWithWeapon(newItem, GetXmlAttributeAsInt(node, "minDamage"), GetXmlAttributeAsInt(node, "maxDamage"));
+                } else if (itemType == GameItem.ItemType.Consumable) 
+                {
+                    newItem.action = new Heal(newItem, GetXmlAttributeAsInt(node, "heal"));
+                }
+
+                _basicItems.Add(newItem);
+            }
+        }
+
+        private static GameItem.ItemType DetermineItemType(string type) 
+        {
+            switch (type) 
+            {
+                case "Weapon":
+                    return GameItem.ItemType.Weapon;
+                case "HealingItem":
+                    return GameItem.ItemType.Consumable;
+                default:
+                    return GameItem.ItemType.Miscellaneous;
+            }
         }
 
         public static GameItem CreateGameItem(int itemTypeId)
@@ -44,31 +77,31 @@ namespace Engine.Factories
             return _basicItems.FirstOrDefault(item => item.itemId == itemTypeId)?.Clone();
         }
 
-        private static void BuildMiscellaneousItem(int id, string name, int price)  
-        {
-            _basicItems.Add(new GameItem(GameItem.ItemType.Miscellaneous, id, name, price));
-        }
-
-        private static void BuildWeaponItem(int id, string name, int price, int minDamage, int maxDamage)
-        {
-            GameItem weapon = new GameItem(GameItem.ItemType.Weapon, id, name, price, true);
-
-            weapon.action = new AttackWithWeapon(weapon, minDamage, maxDamage);
-
-            _basicItems.Add(weapon);
-        }
-
-        private static void BuildHealingItem(int id, string name, int price, int heal) 
-        {
-            GameItem item = new GameItem(GameItem.ItemType.Consumable, id, name, price);
-            item.action = new Heal(item, heal);
-            _basicItems.Add(item);
-            
-        }
-
         public static string GetItemNameFromId(int id)
         {
             return _basicItems.FirstOrDefault(i => i.itemId == id)?.itemName ?? "";
+        }
+
+        private static int GetXmlAttributeAsInt(XmlNode node, string attributeName)
+        {
+            return Convert.ToInt32(GetXmlAttribute(node, attributeName));
+        }
+
+        private static string GetXmlAttributeAsString(XmlNode node, string attributeName)
+        {
+            return GetXmlAttribute(node, attributeName);
+        }
+
+        private static string GetXmlAttribute(XmlNode node, string attributeName)
+        {
+            XmlAttribute attribute = node.Attributes?[attributeName];
+
+            if (attribute == null)
+            {
+                throw new ArgumentException($"The attribute '{attributeName}' does not exist");
+            }
+
+            return attribute.Value;
         }
     }
 }
