@@ -11,6 +11,15 @@ namespace Engine.Models
         public List<ItemQuantity> ingredients { get; } = new List<ItemQuantity>(0);
         public List<ItemQuantity> output { get; } = new List<ItemQuantity>(0);
 
+        public string toolTipContents =>
+            "Ingredients" + Environment.NewLine +
+            "===========" + Environment.NewLine +
+            string.Join(Environment.NewLine, ingredients.Select(i => i.quantityItemDescription)) +
+            Environment.NewLine + Environment.NewLine +
+            "Creates" + Environment.NewLine +
+            "===========" + Environment.NewLine +
+            string.Join(Environment.NewLine, output.Select(i => i.quantityItemDescription));
+
         public Recipe(int id, string name) 
         {
             this.id = id;

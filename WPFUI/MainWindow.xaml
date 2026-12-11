@@ -142,7 +142,13 @@
                 <TabItem Header="Quests" x:Name="questTabItem">
                     <DataGrid ItemsSource="{Binding currentPlayer.quests}" AutoGenerateColumns="False" HeadersVisibility="Column">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Name" Binding="{Binding quest.name, Mode=OneWay}" Width="*" />
+                            <DataGridTextColumn Header="Name" Binding="{Binding quest.name, Mode=OneWay}" Width="*">
+                                <DataGridTextColumn.CellStyle>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="ToolTip" Value="{Binding quest.toolTipContents}"/>
+                                    </Style>
+                                </DataGridTextColumn.CellStyle>
+                            </DataGridTextColumn>
                             <DataGridTextColumn Header="Completed" Binding="{Binding isCompleted, Mode=OneWay}" Width="Auto" />
                         </DataGrid.Columns>
                     </DataGrid>
@@ -153,7 +159,13 @@
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Name"
                                 Binding="{Binding name, Mode=OneWay}"
-                                Width="*"/>
+                                Width="*">
+                                <DataGridTextColumn.CellStyle>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="ToolTip" Value="{Binding toolTipContents}"/>
+                                    </Style>
+                                </DataGridTextColumn.CellStyle>
+                            </DataGridTextColumn>
                             <DataGridTemplateColumn MinWidth="75">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
